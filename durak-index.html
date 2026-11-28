@@ -7,7 +7,19 @@
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Montserrat', sans-serif; background: radial-gradient(circle at 50% 0%, #3a1c71 0%, #1a0b2e 50%, #0a0414 100%); min-height: 100vh; color: #fff; overflow-x: hidden; }
+  /* Фон "бабушкин ковер": фиолетово-бордовая база, центральная розетка, угловые пятна и ковровая решётка */
+  body { font-family: 'Montserrat', sans-serif;
+    background:
+      radial-gradient(circle at 50% 30%, #6a0dad 0%, #2d1b3a 35%, #0a0414 70%);
+    background-image:
+      radial-gradient(500px 350px at 50% 35%, rgba(255, 107, 157, 0.22) 0%, transparent 55%),
+      radial-gradient(220px 220px at 8% 8%, rgba(255, 217, 61, 0.16) 0%, transparent 45%),
+      radial-gradient(220px 220px at 92% 8%, rgba(0, 255, 255, 0.16) 0%, transparent 45%),
+      radial-gradient(220px 220px at 8% 92%, rgba(138, 43, 226, 0.16) 0%, transparent 45%),
+      radial-gradient(220px 220px at 92% 92%, rgba(255, 107, 157, 0.16) 0%, transparent 45%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0, rgba(255,255,255,0.05) 16px, transparent 16px, transparent 32px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0, rgba(255,255,255,0.05) 16px, transparent 16px, transparent 32px);
+    min-height: 100vh; color: #fff; overflow-x: hidden; }
   #lobby { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; gap: 25px; padding: 20px; }
   #lobby h1 { font-size: 5em; font-weight: 900; background: linear-gradient(135deg, #ff00cc, #3333ff, #00ffff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 30px rgba(138,43,226,0.8)); margin-bottom: 10px; }
   .input-group { display: flex; gap: 10px; align-items: center; }
@@ -83,21 +95,52 @@
   .cards-on-table { display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; max-width: 700px; }
   .table-card-pair { display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative; }
   .attack-arrow { font-size: 1.2em; color: #ff4d4d; font-weight: 900; }
-  .card { width: 75px; height: 105px; border-radius: 10px; position: relative; overflow: hidden; box-shadow: 0 6px 15px -3px rgba(0,0,0,0.4); display: flex; flex-direction: column; justify-content: space-between; padding: 6px; border: 1px solid rgba(255,255,255,0.3); backdrop-filter: blur(8px); transition: all 0.25s; cursor: pointer; }
-  .card:hover { transform: translateY(-6px) scale(1.08); z-index: 10; box-shadow: 0 12px 25px -5px rgba(0,0,0,0.5); }
-  .card:active { transform: translateY(-2px) scale(1.04); }
-  .card.selected { border-color: #00ffff; box-shadow: 0 0 15px rgba(0,255,255,0.6); transform: translateY(-10px); }
-  .card.disabled { opacity: 0.4; cursor: not-allowed; }
-  .card-suit { font-size: 1.6em; font-weight: 900; margin-bottom: 2px; }
-  .card-rank { font-size: 1.4em; font-weight: 900; font-family: 'Arial Black', sans-serif; }
+  /* Текстура лицевой стороны карты: бумажный градиент + шум + верхняя подсветка */
+  .card {
+    width: 75px; height: 105px; border-radius: 12px; position: relative; overflow: hidden;
+    box-shadow: 0 8px 22px -5px rgba(0,0,0,0.6);
+    display: flex; flex-direction: column; justify-content: space-between; padding: 7px;
+    border: 1px solid rgba(255,255,255,0.45); backdrop-filter: blur(6px);
+    transition: all 0.25s; cursor: pointer;
+    background: linear-gradient(160deg, #ffffff 0%, #f4f6f8 50%, #e9ecef 100%);
+  }
+  .card::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.5%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix type=%22matrix%22 values=%220 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.12 0%22/%3E%3C/filter%3E%3Crect width=%22100%22 height=%22100%22 filter=%22url(%23n)%22 opacity=%220.05%22/%3E%3C/svg%3E");
+    opacity: 0.4; pointer-events: none;
+  }
+  .card::after {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.9), transparent);
+    opacity: 0.6; pointer-events: none;
+  }
+  .card:hover { transform: translateY(-7px) scale(1.09); z-index: 10; box-shadow: 0 14px 28px -6px rgba(0,0,0,0.65); }
+  .card:active { transform: translateY(-2px) scale(1.05); }
+  .card.selected { border-color: #00ffff; box-shadow: 0 0 18px rgba(0,255,255,0.7); transform: translateY(-11px); }
+  .card.disabled { opacity: 0.45; cursor: not-allowed; }
+  .card-suit { font-size: 1.7em; font-weight: 900; margin-bottom: 3px; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.45)); }
+  .card-rank { font-size: 1.5em; font-weight: 900; font-family: 'Arial Black', sans-serif; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.45)); }
   .card.top-rank { transform: rotate(180deg); }
   .card.hearts .card-suit, .card.diamonds .card-suit { color: #e74c3c; text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
   .card.clubs .card-suit, .card.spades .card-suit { color: #2c3e50; text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
   .card.hearts .card-rank, .card.diamonds .card-rank { color: #e74c3c; text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
   .card.clubs .card-rank, .card.spades .card-rank { color: #2c3e50; text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
-  .card-back { width: 75px; height: 105px; border-radius: 10px; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); position: relative; overflow: hidden; box-shadow: 0 6px 15px -3px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(8px); display: flex; flex-direction: column; justify-content: center; align-items: center; }
-  .card-back::before { content: '♠♥♦♣'; position: absolute; font-size: 3em; opacity: 0.15; transform: rotate(-20deg); }
-  .card-back::after { content: 'DURAK'; position: relative; font-size: 1.5em; font-weight: 900; letter-spacing: 3px; color: rgba(255,255,255,0.7); text-shadow: 0 1px 2px rgba(0,0,0,0.8); }
+
+  /* Рубашка карты: фиолетовый градиент, орнамент мастей и надпись DURAK */
+  .card-back {
+    width: 75px; height: 105px; border-radius: 12px; position: relative; overflow: hidden;
+    box-shadow: 0 8px 22px -5px rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.35);
+    backdrop-filter: blur(6px); display: flex; flex-direction: column; justify-content: center; align-items: center;
+    background: linear-gradient(135deg, #2d1b3a 0%, #4a1c6b 40%, #2d1b3a 100%);
+  }
+  .card-back::before {
+    content: '♠ ♥ ♦ ♣'; position: absolute; font-size: 3.4em; opacity: 0.10;
+    transform: rotate(-20deg); color: #fff; letter-spacing: 10px;
+  }
+  .card-back::after {
+    content: 'DURAK'; position: relative; font-size: 1.4em; font-weight: 900; letter-spacing: 4px;
+    color: rgba(255,255,255,0.9); text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+  }
   .deck-area { display: flex; gap: 15px; align-items: center; justify-content: center; margin: 20px 0; }
   .deck-count { font-weight: 700; background: rgba(0,0,0,0.4); padding: 4px 12px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2); }
   .action-bar { display: flex; gap: 12px; justify-content: center; margin: 15px 0; flex-wrap: wrap; }

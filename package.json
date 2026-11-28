@@ -1,18 +1,18 @@
 {
-  "name": "durak-online",
+  "name": "durak-game",
   "version": "1.0.0",
-  "description": "Онлайн игра Дурак с сервером на Railway",
-  "main": "durak-server.js",
+  "description": "Онлайн игра Дурак (Подкидной / Переводной) на Node.js + Socket.io",
+  "main": "server.js",
   "scripts": {
-    "start": "node durak-server.js",
-    "dev": "node durak-server.js"
+    "start": "node server.js",
+    "dev": "node server.js"
   },
   "dependencies": {
-    "ws": "^8.14.2",
-    "uuid": "^9.0.1",
-    "express": "^4.18.2"
+    "express": "^4.18.2",
+    "socket.io": "^4.7.2",
+    "cors": "^2.8.5"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=18.x"
   }
 }

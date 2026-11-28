@@ -4,26 +4,44 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Дурак Онлайн</title>
-<link rel="stylesheet" href="/style.css?v=2">
+<!-- Жесткий сброс кеша для стилей -->
+<link rel="stylesheet" href="/style.css?v=999">
+<style>
+  /* Аварийный фон, если style.css вдруг не загрузится */
+  body { background: #2a1538; color: white; font-family: sans-serif; margin: 0; }
+</style>
 </head>
 <body>
 <div id="lobby">
-  <h1>ДУРАК</h1>
-  <div class="input-group"><input type="text" id="playerName" placeholder="Ваше имя" maxlength="12" value="Игрок"></div>
-  <label style="color:#e0d4ff; font-size:0.95em; margin:8px 0; display:block">Режим:</label>
-  <select id="modeSelect" style="padding:10px; border-radius:10px; border:none; background:rgba(255,255,255,0.1); color:#fff; width:220px">
-    <option value="podkidnoy">Подкидной</option>
-    <option value="perevodnoy">Переводной</option>
-  </select>
-  <label style="color:#e0d4ff; font-size:0.95em; margin:8px 0; display:block">Игроков (2-6):</label>
-  <select id="maxPlayersSelect" style="padding:10px; border-radius:10px; border:none; background:rgba(255,255,255,0.1); color:#fff; width:220px">
-    <option value="2">2</option><option value="3">3</option><option value="4" selected>4</option>
-    <option value="5">5</option><option value="6">6</option>
-  </select>
-  <button class="btn" onclick="createRoom()">🎲 Создать комнату</button>
-  <div style="margin-top:15px; color:rgba(255,255,255,0.8); font-size:0.95em">Доступные комнаты:</div>
-  <div id="roomsList" style="margin-top:8px; display:flex; flex-direction:column; gap:6px; max-width:320px"></div>
-  <p style="color:rgba(255,255,255,0.6); font-size:0.9em; margin-top:12px">Игра с ботами доступна в любой комнате</p>
+  <div class="lobby-box">
+    <h1>ДУРАК</h1>
+    
+    <div class="input-group" style="width: 100%; display: flex; justify-content: center;">
+      <input type="text" id="playerName" placeholder="Ваше имя" maxlength="12" value="Игрок">
+    </div>
+    
+    <label style="color:#e0d4ff; font-size:0.95em; margin:8px 0 0; display:block; text-align:center;">Режим:</label>
+    <select id="modeSelect">
+      <option value="podkidnoy">Подкидной</option>
+      <option value="perevodnoy">Переводной</option>
+    </select>
+    
+    <label style="color:#e0d4ff; font-size:0.95em; margin:8px 0 0; display:block; text-align:center;">Игроков (2-6):</label>
+    <select id="maxPlayersSelect">
+      <option value="2">2</option>
+      <option value="3">3</option>
+      <option value="4" selected>4</option>
+      <option value="5">5</option>
+      <option value="6">6</option>
+    </select>
+    
+    <button class="btn" onclick="createRoom()">🎲 Создать комнату</button>
+    
+    <div style="margin-top:15px; color:rgba(255,255,255,0.8); font-size:0.95em; text-align:center;">Доступные комнаты:</div>
+    <div id="roomsList"></div>
+    
+    <p style="color:rgba(255,255,255,0.6); font-size:0.9em; margin-top:12px; text-align:center;">Игра с ботами доступна в любой комнате</p>
+  </div>
 </div>
 
 <div id="game" style="display:none">
@@ -33,7 +51,7 @@
     <button class="exit-btn" onclick="leaveRoom()">← В меню</button>
   </div>
 
-  <div id="log" class="event-log"></p>
+  <div id="log" class="event-log"></div>
 
   <div class="table">
     <div class="players-row" id="playersRow"></div>
@@ -56,7 +74,7 @@
 
 <div id="resultModal">
   <div class="result-text" id="resultText">Игра окончена</div>
-  <button class="btn" onclick="leaveRoom()">В меню</button>
+  <button class="btn" onclick="leaveRoom()" style="width:auto; margin: 0 auto;">В меню</button>
 </div>
 
 <div id="notification"></div>

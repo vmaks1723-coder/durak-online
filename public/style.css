@@ -1,16 +1,17 @@
 /* ===== Фон «бабушкин ковёр» ===== */
 body {
   font-family: 'Montserrat', sans-serif;
+  background-color: #2d1b3a !important;
   background:
-    radial-gradient(circle at 50% 30%, #6a0dad 0%, #2d1b3a 35%, #0a0414 70%);
+    radial-gradient(circle at 50% 30%, #8a2be2 0%, #4a1c6b 35%, #1a0a2e 70%) !important;
   background-image:
-    radial-gradient(500px 350px at 50% 35%, rgba(255, 107, 157, 0.22) 0%, transparent 55%),
-    radial-gradient(220px 220px at 8% 8%, rgba(255, 217, 61, 0.16) 0%, transparent 45%),
-    radial-gradient(220px 220px at 92% 8%, rgba(0, 255, 255, 0.16) 0%, transparent 45%),
-    radial-gradient(220px 220px at 8% 92%, rgba(138, 43, 226, 0.16) 0%, transparent 45%),
-    radial-gradient(220px 220px at 92% 92%, rgba(255, 107, 157, 0.16) 0%, transparent 45%),
-    repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0, rgba(255,255,255,0.05) 16px, transparent 16px, transparent 32px),
-    repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0, rgba(255,255,255,0.05) 16px, transparent 16px, transparent 32px);
+    radial-gradient(600px 400px at 50% 35%, rgba(255, 107, 157, 0.45) 0%, transparent 60%),
+    radial-gradient(300px 300px at 10% 10%, rgba(255, 217, 61, 0.35) 0%, transparent 50%),
+    radial-gradient(300px 300px at 90% 10%, rgba(0, 255, 255, 0.35) 0%, transparent 50%),
+    radial-gradient(300px 300px at 10% 90%, rgba(138, 43, 226, 0.35) 0%, transparent 50%),
+    radial-gradient(300px 300px at 90% 90%, rgba(255, 107, 157, 0.35) 0%, transparent 50%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.12) 0, rgba(255,255,255,0.12) 20px, transparent 20px, transparent 40px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.12) 0, rgba(255,255,255,0.12) 20px, transparent 20px, transparent 40px);
   min-height: 100vh; color: #fff; overflow-x: hidden; margin: 0;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }

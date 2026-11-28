@@ -2,7 +2,13 @@ const WebSocket = require('ws');
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const { v4: uuidv4 } = require('uuid');
+
+function makeId(len = 8) {
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+  let id = '';
+  for (let i = 0; i < len; i++) id += chars.charAt(Math.floor(Math.random() * chars.length));
+  return id;
+}
 
 const CONFIG = {
   PORT: process.env.PORT || 3000,
@@ -23,7 +29,7 @@ function createDeck() {
   const deck = [];
   for (const suit of SUITS) {
     for (const rank of RANKS) {
-      deck.push({ suit, rank, value: RANK_VALUES[rank], id: uuidv4() });
+      deck.push({ suit, rank, value: RANK_VALUES[rank], id: makeId() });
     }
   }
   return shuffle(deck);
@@ -119,7 +125,7 @@ function broadcastRoom(room) {
 }
 
 function createRoom() {
-  const id = uuidv4().substring(0, 8).toUpperCase();
+  const id = makeId(8).toUpperCase();
   const room = {
     id, players: [], deck: createDeck(), discardPile: [],
     trump: null, trumpCard: null, table: [],
@@ -249,7 +255,7 @@ function botPlay(room) {
 }
 
 wss.on('connection', (ws) => {
-  ws.id = uuidv4();
+  ws.id = makeId();
   ws.roomId = null;
   ws.playerName = null;
   ws.send(JSON.stringify({ type: 'connected', id: ws.id }));
@@ -306,7 +312,7 @@ function handleMessage(ws, data) {
     case 'add_bot': {
       const room = rooms.get(ws.roomId);
       if (!room || room.status !== 'lobby') return;
-      room.players.push({ id: 'bot_' + uuidv4().substring(0,6), name: 'Бот', hand: [], isBot: true });
+      room.players.push({ id: 'bot_' + makeId(6), name: 'Бот', hand: [], isBot: true });
       broadcastRoom(room);
       break;
     }

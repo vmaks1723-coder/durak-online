@@ -1,17 +1,18 @@
 /* ===== Фон «бабушкин ковёр» ===== */
 body {
   font-family: 'Montserrat', sans-serif;
-  background-color: #2d1b3a !important;
+  background-color: #6a0dad !important;
   background:
-    radial-gradient(circle at 50% 30%, #8a2be2 0%, #4a1c6b 35%, #1a0a2e 70%) !important;
+    radial-gradient(circle at 50% 30%, #c44d58 0%, #a31621 25%, #6a0dad 60%, #3a0a1e 100%) !important;
   background-image:
-    radial-gradient(600px 400px at 50% 35%, rgba(255, 107, 157, 0.45) 0%, transparent 60%),
-    radial-gradient(300px 300px at 10% 10%, rgba(255, 217, 61, 0.35) 0%, transparent 50%),
-    radial-gradient(300px 300px at 90% 10%, rgba(0, 255, 255, 0.35) 0%, transparent 50%),
-    radial-gradient(300px 300px at 10% 90%, rgba(138, 43, 226, 0.35) 0%, transparent 50%),
-    radial-gradient(300px 300px at 90% 90%, rgba(255, 107, 157, 0.35) 0%, transparent 50%),
-    repeating-linear-gradient(0deg, rgba(255,255,255,0.12) 0, rgba(255,255,255,0.12) 20px, transparent 20px, transparent 40px),
-    repeating-linear-gradient(90deg, rgba(255,255,255,0.12) 0, rgba(255,255,255,0.12) 20px, transparent 20px, transparent 40px);
+    radial-gradient(700px 500px at 50% 30%, rgba(255, 200, 150, 0.25) 0%, transparent 50%),
+    radial-gradient(300px 300px at 15% 15%, rgba(200, 180, 120, 0.2) 0%, transparent 40%),
+    radial-gradient(300px 300px at 85% 15%, rgba(150, 100, 200, 0.2) 0%, transparent 40%),
+    radial-gradient(300px 300px at 15% 85%, rgba(180, 140, 220, 0.2) 0%, transparent 40%),
+    radial-gradient(300px 300px at 85% 85%, rgba(220, 180, 160, 0.2) 0%, transparent 40%),
+    repeating-conic-gradient(from 0deg, rgba(255,255,255,0.08) 0deg, rgba(255,255,255,0.08) 15deg, transparent 15deg, transparent 30deg),
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.06) 0, rgba(255,255,255,0.06) 18px, transparent 18px, transparent 36px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0, rgba(255,255,255,0.06) 18px, transparent 18px, transparent 36px);
   min-height: 100vh; color: #fff; overflow-x: hidden; margin: 0;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }

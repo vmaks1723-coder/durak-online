@@ -8,6 +8,18 @@ const app = express();
 app.use(cors());
 app.use(express.static(path.join(__dirname, 'public')));
 app.get('/health', (req, res) => res.status(200).json({ status: 'OK', time: new Date().toISOString() }));
+app.get('/api/rooms', (req, res) => {
+  const roomsList = [];
+  for (const [roomId, room] of rooms) {
+    roomsList.push({
+      id: roomId,
+      name: room.players[0] ? room.players[0].name + ' комната' : 'Комната',
+      players: room.players.filter(p => !p.isBot).length,
+      maxPlayers: room.maxPlayers
+    });
+  }
+  res.json(roomsList);
+});
 
 const server = http.createServer(app);
 const io = new Server(server, { cors: { origin: '*' }, pingTimeout: 60000, pingInterval: 25000 });

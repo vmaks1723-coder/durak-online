@@ -21,9 +21,9 @@
     <option value="5">5</option><option value="6">6</option>
   </select>
   <button class="btn" onclick="createRoom()">🎲 Создать комнату</button>
-  <div class="input-group" style="margin-top:12px"><input type="text" id="joinRoomId" placeholder="Код комнаты" maxlength="8" style="width:150px"></div>
-  <button class="btn secondary" onclick="joinRoom()">🚪 Войти в комнату</button>
-  <p style="color:rgba(255,255,255,0.6); font-size:0.9em; margin-top:10px">Игра с ботами доступна в любой комнате</p>
+  <div style="margin-top:15px; color:rgba(255,255,255,0.8); font-size:0.95em">Доступные комнаты:</div>
+  <div id="roomsList" style="margin-top:8px; display:flex; flex-direction:column; gap:6px; max-width:320px"></div>
+  <p style="color:rgba(255,255,255,0.6); font-size:0.9em; margin-top:12px">Игра с ботами доступна в любой комнате</p>
 </div>
 
 <div id="game" style="display:none">

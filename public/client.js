@@ -22,6 +22,32 @@ function showScreen(name) {
   document.getElementById('game').style.display = name === 'game' ? 'flex' : 'none';
   document.getElementById('resultModal').classList.remove('active');
   selectedCardId = null;
+  if (name === 'lobby') refreshRoomsList();
+}
+
+async function refreshRoomsList() {
+  try {
+    const res = await fetch('/api/rooms');
+    const rooms = await res.json();
+    const list = document.getElementById('roomsList');
+    list.innerHTML = '';
+    rooms.forEach(r => {
+      const btn = document.createElement('button');
+      btn.className = 'btn secondary';
+      btn.style.width = '100%';
+      btn.style.justifyContent = 'flex-start';
+      btn.textContent = `🚪 ${r.name} (${r.players}/${r.maxPlayers})`;
+      btn.onclick = () => joinRoomById(r.id);
+      list.appendChild(btn);
+    });
+  } catch (e) {
+    console.log('Не удалось загрузить список комнат', e);
+  }
+}
+
+function joinRoomById(roomId) {
+  const name = document.getElementById('playerName').value.trim() || 'Игрок';
+  socket.emit('join_room', { roomId, name });
 }
 
 function createRoom() {

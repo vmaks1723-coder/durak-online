@@ -1,1 +1,1 @@
-worker: node durak-server.js
+web: node server.js

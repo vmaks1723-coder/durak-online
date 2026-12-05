@@ -1,0 +1,729 @@
+/* =========================================================================
+   game.css — компоновка экранов: главная, лобби и игровой стол.
+   ========================================================================= */
+
+/* ─────────────────────────── Главный экран ─────────────────────────── */
+
+.screen--home {
+  align-items: center;
+  justify-content: center;
+  padding: 28px 18px calc(28px + var(--safe-bottom));
+}
+
+.home {
+  width: 100%;
+  max-width: 440px;
+}
+
+.home .panel {
+  margin-bottom: 0;
+}
+
+.panel--join {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.panel--join .btn {
+  flex: 0 0 auto;
+  width: auto;
+  white-space: nowrap;
+}
+
+/* ─────────────────────────── Лобби ─────────────────────────── */
+
+.screen--lobby {
+  align-items: center;
+  padding: 20px 16px calc(24px + var(--safe-bottom));
+}
+
+.lobby {
+  width: 100%;
+  max-width: 480px;
+}
+
+.lobby__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.lobby__title {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lobby__label {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--beige-300);
+}
+
+.lobby__code {
+  font-family: var(--font-display);
+  font-size: 30px;
+  letter-spacing: 6px;
+  color: var(--gold-soft);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.lobby__meta {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.players {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.player-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(224, 196, 119, 0.18);
+  border-radius: var(--radius-sm);
+  animation: row-in 0.3s ease both;
+}
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.player-row__avatar {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--red-900);
+  background: linear-gradient(180deg, var(--gold-soft), var(--gold));
+  border-radius: 50%;
+  text-transform: uppercase;
+}
+
+.player-row__name {
+  flex: 1 1 auto;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--beige-100);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.player-row__name em {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(224, 196, 119, 0.22);
+  color: var(--gold-soft);
+  white-space: nowrap;
+}
+
+.player-row__tag {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--beige-300);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.player-row__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #52c07a;
+  box-shadow: 0 0 6px rgba(82, 192, 122, 0.8);
+}
+
+.player-row.is-off .player-row__dot {
+  background: #9a5b5b;
+  box-shadow: none;
+}
+
+.player-row.is-off .player-row__name {
+  opacity: 0.6;
+}
+
+.player-row.is-empty {
+  justify-content: center;
+  color: var(--beige-400);
+  border-style: dashed;
+  font-size: 14px;
+  background: transparent;
+}
+
+.lobby__invite {
+  margin-bottom: 18px;
+}
+
+.lobby__invite .field__label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* ─────────────────────────── HUD (игровой экран) ─────────────────────────── */
+
+.screen--game {
+  padding: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.hud {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: linear-gradient(180deg, rgba(30, 8, 8, 0.85), rgba(30, 8, 8, 0.55));
+  border-bottom: 1px solid rgba(224, 196, 119, 0.18);
+  flex: 0 0 auto;
+  z-index: 5;
+}
+
+.hud__info {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  min-width: 0;
+}
+
+.hud__code {
+  font-size: 13px;
+  color: var(--beige-300);
+}
+
+.hud__code b {
+  color: var(--gold-soft);
+  letter-spacing: 2px;
+}
+
+.hud__mode {
+  font-size: 12px;
+  color: var(--beige-400);
+}
+
+.hud__right {
+  display: flex;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+/* ─────────────────────────── Игровое поле ─────────────────────────── */
+
+.game {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 8px 12px calc(10px + var(--safe-bottom));
+  gap: 6px;
+}
+
+/* Соперники сверху. */
+.opponents {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  flex: 0 0 auto;
+}
+
+.opponent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 10px;
+  min-width: 92px;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(224, 196, 119, 0.16);
+  border-radius: var(--radius);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.opponent.is-turn {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(201, 162, 75, 0.4), 0 0 16px rgba(201, 162, 75, 0.35);
+  transform: translateY(-2px);
+}
+
+.opponent.is-out {
+  opacity: 0.5;
+}
+
+.opponent__avatar {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--red-900);
+  background: linear-gradient(180deg, var(--beige-100), var(--beige-300));
+  border-radius: 50%;
+  text-transform: uppercase;
+  position: relative;
+}
+
+.opponent.is-turn .opponent__avatar {
+  background: linear-gradient(180deg, var(--gold-soft), var(--gold));
+}
+
+.opponent__count {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--beige-100);
+  background: var(--red-600);
+  border: 1px solid rgba(224, 196, 119, 0.5);
+  border-radius: 999px;
+}
+
+.opponent__name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--beige-100);
+  max-width: 96px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.opponent__role {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--beige-400);
+  min-height: 1em;
+}
+
+.opponent.is-attacker .opponent__role {
+  color: #ffb4a2;
+}
+
+.opponent.is-defender .opponent__role {
+  color: #a9d6ff;
+}
+
+/* Мини-веер рубашек у соперника. */
+.opponent__mini {
+  display: flex;
+  height: 16px;
+  margin-top: 2px;
+}
+
+.opponent__mini .card {
+  width: 22px;
+  height: 15px;
+  margin-left: -12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.opponent__mini .card:first-child {
+  margin-left: 0;
+}
+
+.opponent__mini .card__face::before,
+.opponent__mini .card__face::after {
+  display: none;
+}
+
+/* Строка статуса. */
+.status-line {
+  flex: 0 0 auto;
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gold-soft);
+  min-height: 1.2em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* Центральная зона: колода + стол. */
+.table-area {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 0;
+  position: relative;
+}
+
+.deck-zone {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: calc(var(--card-w) + 10px);
+}
+
+.deck-zone__stack {
+  position: relative;
+  width: var(--card-w);
+  height: var(--card-h);
+}
+
+.deck-zone__stack .card {
+  position: absolute;
+  inset: 0;
+}
+
+.deck-zone__stack .card:nth-child(1) {
+  transform: translate(-3px, 3px) rotate(-4deg);
+}
+.deck-zone__stack .card:nth-child(2) {
+  transform: translate(2px, 1px) rotate(3deg);
+}
+
+.deck-zone__trump {
+  transform: rotate(90deg);
+  transform-origin: center;
+  margin: 6px 0;
+}
+
+.deck-zone__label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--beige-200);
+  background: rgba(0, 0, 0, 0.3);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.deck-zone__empty {
+  width: var(--card-w);
+  height: var(--card-h);
+  border: 2px dashed rgba(224, 196, 119, 0.3);
+  border-radius: var(--card-radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--beige-400);
+  text-align: center;
+  padding: 4px;
+}
+
+/* Карты на столе. */
+.table-cards {
+  flex: 0 1 auto;
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 8px 10px;
+  justify-content: center;
+  align-content: center;
+  max-width: 100%;
+}
+
+.table-pair {
+  position: relative;
+  width: var(--card-w);
+  height: var(--card-h);
+}
+
+.table-pair .card {
+  position: absolute;
+  inset: 0;
+}
+
+.table-pair .card--defense {
+  transform: translate(16px, 12px) rotate(6deg);
+  z-index: 2;
+}
+
+.table-pair.is-beaten::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: calc(var(--card-radius) + 2px);
+  box-shadow: 0 0 0 2px rgba(82, 192, 122, 0.5);
+  pointer-events: none;
+}
+
+/* ─────────────────────────── Низ: действия, рука, место ─────────────────────────── */
+
+.my-area {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  min-height: 0;
+}
+
+.actions .btn {
+  width: auto;
+  padding: 10px 18px;
+  font-size: 15px;
+}
+
+.actions:empty {
+  display: none;
+}
+
+.my-hand {
+  display: flex;
+  justify-content: center;
+  padding: 14px 10px 6px;
+  min-height: calc(var(--card-h) + 8px);
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.my-hand .card {
+  margin-left: calc(var(--card-w) * -0.32);
+}
+
+.my-hand .card:first-child {
+  margin-left: 0;
+}
+
+.my-hand .card:hover,
+.my-hand .card.is-selected {
+  margin-left: calc(var(--card-w) * -0.12);
+}
+
+.my-seat {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--beige-300);
+  text-align: center;
+  min-height: 1.1em;
+}
+
+.my-seat b {
+  color: var(--gold-soft);
+}
+
+.my-seat .role {
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-left: 6px;
+  font-size: 12px;
+}
+
+.my-seat .role--attacker {
+  background: rgba(255, 120, 90, 0.22);
+  color: #ffb4a2;
+}
+
+.my-seat .role--defender {
+  background: rgba(120, 180, 255, 0.22);
+  color: #a9d6ff;
+}
+
+/* ─────────────────────────── Журнал ─────────────────────────── */
+
+.log-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  width: min(86vw, 340px);
+  background: linear-gradient(180deg, rgba(40, 12, 10, 0.98), rgba(24, 6, 6, 0.98));
+  border-left: 1px solid rgba(224, 196, 119, 0.3);
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  animation: log-in 0.25s ease both;
+}
+
+@keyframes log-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.log-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(224, 196, 119, 0.2);
+  color: var(--gold-soft);
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+
+.log-panel__list {
+  list-style: none;
+  margin: 0;
+  padding: 10px 16px;
+  overflow-y: auto;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.log-panel__list li {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--beige-200);
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 6px;
+  border-left: 2px solid rgba(224, 196, 119, 0.4);
+}
+
+/* ─────────────────────────── Результат партии ─────────────────────────── */
+
+.result__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.result__list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(0, 0, 0, 0.22);
+  font-size: 15px;
+  color: var(--beige-100);
+}
+
+.result__list li.is-durak {
+  background: rgba(148, 42, 47, 0.4);
+  box-shadow: inset 0 0 0 1px rgba(255, 120, 90, 0.5);
+}
+
+.result__place {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--gold-soft);
+  width: 26px;
+  text-align: center;
+}
+
+.result__name {
+  flex: 1 1 auto;
+  font-weight: 600;
+}
+
+.result__badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(224, 196, 119, 0.22);
+  color: var(--gold-soft);
+}
+
+.result__list li.is-durak .result__badge {
+  background: var(--red-500);
+  color: #ffe0d0;
+}
+
+/* ─────────────────────────── Правила ─────────────────────────── */
+
+.rules {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rules p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--beige-200);
+}
+
+.rules b {
+  color: var(--gold-soft);
+}
+
+/* ─────────────────────────── Адаптив ─────────────────────────── */
+
+@media (max-width: 420px) {
+  .table-cards {
+    grid-template-columns: repeat(2, auto);
+    gap: 6px 8px;
+  }
+
+  .opponent {
+    min-width: 78px;
+    padding: 5px 7px;
+  }
+
+  .opponent__name {
+    max-width: 74px;
+  }
+}
+
+@media (max-height: 640px) {
+  .opponent__mini {
+    display: none;
+  }
+
+  .my-hand {
+    padding-top: 10px;
+  }
+}

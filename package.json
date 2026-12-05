@@ -1,18 +1,29 @@
 {
-  "name": "durak-game",
+  "name": "durak-online",
   "version": "1.0.0",
-  "description": "Онлайн игра Дурак (Подкидной / Переводной) на Node.js + Socket.io",
+  "private": true,
+  "description": "Онлайн «Дурак» на 2–4 игроков: Node.js + Express + Socket.io",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node server.js"
-  },
-  "dependencies": {
-    "cors": "^2.8.5",
-    "express": "^4.18.2",
-    "socket.io": "^4.7.2"
+    "dev": "node server.js",
+    "test": "node test/engine-test.js && node test/socket-test.js"
   },
   "engines": {
-    "node": ">=18.x"
+    "node": ">=18"
+  },
+  "keywords": [
+    "durak",
+    "cards",
+    "socket.io",
+    "multiplayer"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.7.5"
   }
 }

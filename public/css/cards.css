@@ -1,0 +1,274 @@
+/* =========================================================================
+   cards.css — внешний вид карт: состаренная атласная бумага, тонкая рамка,
+   классические символы мастей, советская сетка на рубашке, тень и анимации
+   выкладывания на стол и добора из колоды.
+   ========================================================================= */
+
+.card {
+  position: relative;
+  width: var(--card-w);
+  height: var(--card-h);
+  flex: 0 0 auto;
+  border-radius: var(--card-radius);
+  user-select: none;
+  -webkit-user-select: none;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+/* ─────────────────────────── Лицо карты ─────────────────────────── */
+
+.card__face {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  color: var(--ink);
+  /* «Состаренная» бумага: тёплый кремовый с лёгкими пятнами-разводами. */
+  background:
+    radial-gradient(120% 80% at 22% 18%, rgba(255, 252, 240, 0.9) 0%, rgba(255, 252, 240, 0) 45%),
+    radial-gradient(90% 70% at 82% 88%, rgba(196, 168, 110, 0.28) 0%, rgba(196, 168, 110, 0) 50%),
+    radial-gradient(60% 50% at 70% 20%, rgba(210, 186, 132, 0.22) 0%, rgba(210, 186, 132, 0) 60%),
+    linear-gradient(180deg, #f6edcd 0%, #efe2b9 60%, #e6d6a4 100%);
+  border: 1px solid var(--paper-edge);
+  box-shadow:
+    var(--shadow-card),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+    inset 0 0 14px rgba(150, 120, 70, 0.18);
+}
+
+/* Тонкая внутренняя рамка. */
+.card__face::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(120, 92, 50, 0.28);
+  border-radius: calc(var(--card-radius) - 2px);
+  pointer-events: none;
+}
+
+.card--red .card__face {
+  color: #b3202a;
+}
+
+.card--black .card__face {
+  color: #23201c;
+}
+
+/* Угловые индексы (верх-левый и низ-правый). */
+.card__corner {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.92;
+  font-family: var(--font-display);
+  font-weight: 700;
+  z-index: 2;
+}
+
+.card__corner b {
+  font-size: calc(var(--card-w) * 0.26);
+  letter-spacing: -0.5px;
+}
+
+.card__corner i {
+  font-style: normal;
+  font-size: calc(var(--card-w) * 0.22);
+  margin-top: 1px;
+}
+
+.card__corner--tl {
+  top: 5px;
+  left: 6px;
+}
+
+.card__corner--br {
+  bottom: 5px;
+  right: 6px;
+  transform: rotate(180deg);
+}
+
+/* Крупный центральный символ масти. */
+.card__pip {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(var(--card-w) * 0.6);
+  line-height: 1;
+  z-index: 1;
+  opacity: 0.96;
+}
+
+/* Для числовых карт — раскладка мастей «пипсами». */
+.card__pips {
+  position: absolute;
+  inset: 14% 16%;
+  z-index: 1;
+  display: grid;
+  font-size: calc(var(--card-w) * 0.24);
+  line-height: 1;
+  place-items: center;
+}
+
+.card__pips span {
+  display: block;
+}
+
+/* Джокер: вертикальная надпись + звезда. */
+.card--joker .card__face {
+  background:
+    radial-gradient(120% 80% at 22% 18%, rgba(255, 252, 240, 0.9) 0%, rgba(255, 252, 240, 0) 45%),
+    linear-gradient(180deg, #f4ead0 0%, #e8d8b0 100%);
+}
+
+.card--joker .card__corner b {
+  font-size: calc(var(--card-w) * 0.2);
+  letter-spacing: 0;
+}
+
+.card--joker .card__pip {
+  flex-direction: column;
+  gap: 2px;
+  font-size: calc(var(--card-w) * 0.5);
+}
+
+.card--joker .card__joker-word {
+  font-family: var(--font-display);
+  font-size: calc(var(--card-w) * 0.13);
+  font-weight: 700;
+  letter-spacing: 2px;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  opacity: 0.8;
+}
+
+.card--joker.card--red .card__pip {
+  color: #b3202a;
+}
+
+.card--joker.card--black .card__pip {
+  color: #23201c;
+}
+
+/* ─────────────────────────── Рубашка карты ─────────────────────────── */
+
+.card--back .card__face {
+  background:
+    radial-gradient(120% 90% at 50% 40%, rgba(255, 255, 255, 0.08) 0%, rgba(0, 0, 0, 0) 50%),
+    linear-gradient(180deg, #6d1a1f 0%, #521317 100%);
+  border-color: #3a0b0e;
+  box-shadow:
+    var(--shadow-card),
+    inset 0 0 0 2px rgba(224, 196, 119, 0.25),
+    inset 0 0 18px rgba(0, 0, 0, 0.45);
+}
+
+/* Советская сетка/узор на рубашке. */
+.card--back .card__face::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: calc(var(--card-radius) - 2px);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(224, 196, 119, 0.55) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(90deg, rgba(224, 196, 119, 0.55) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(45deg, rgba(224, 196, 119, 0.18) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(-45deg, rgba(224, 196, 119, 0.18) 0 1px, transparent 1px 7px);
+  box-shadow: inset 0 0 0 1px rgba(224, 196, 119, 0.4);
+}
+
+/* Центральный медальон рубашки. */
+.card--back .card__face::after {
+  content: '✦';
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  color: rgba(224, 196, 119, 0.85);
+  font-size: calc(var(--card-w) * 0.34);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* ─────────────────────────── Состояния и анимации ─────────────────────────── */
+
+/* Добор из колоды / появление в руке. */
+@keyframes card-deal {
+  0% {
+    opacity: 0;
+    transform: translateY(-46px) scale(0.82) rotate(-6deg);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+.card--deal {
+  animation: card-deal 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+}
+
+/* Выкладывание карты на стол. */
+@keyframes card-play {
+  0% {
+    opacity: 0;
+    transform: translateY(34px) scale(1.18) rotate(4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(var(--tilt, 0deg));
+  }
+}
+
+.card--play {
+  animation: card-play 0.32s cubic-bezier(0.2, 0.8, 0.3, 1.05) both;
+}
+
+/* Карта в руке: подъём при наведении и подсветка доступной. */
+.card--hand {
+  transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.3, 1.2), box-shadow 0.16s ease, filter 0.16s ease;
+  cursor: default;
+}
+
+.card--hand.is-playable {
+  cursor: pointer;
+}
+
+.card--hand.is-playable:hover {
+  transform: translateY(-16px);
+  z-index: 5;
+}
+
+.card--hand.is-playable:hover .card__face {
+  box-shadow:
+    0 10px 20px rgba(20, 6, 4, 0.5),
+    0 0 0 2px var(--gold-soft),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+}
+
+.card--hand.is-selected {
+  transform: translateY(-20px);
+  z-index: 6;
+}
+
+.card--hand.is-selected .card__face {
+  box-shadow:
+    0 12px 22px rgba(20, 6, 4, 0.55),
+    0 0 0 3px var(--gold),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+}
+
+.card--hand.is-dim {
+  filter: brightness(0.82) saturate(0.8);
+}
+
+/* Небольшой «отклон» для веера карт на столе. */
+.table-cards .card {
+  --tilt: 0deg;
+}

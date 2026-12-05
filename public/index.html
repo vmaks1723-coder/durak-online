@@ -1,67 +1,180 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Дурак Онлайн</title>
-<link rel="stylesheet" href="/style.css?v=2">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Дурак Онлайн — игра с друзьями</title>
+<meta name="description" content="Онлайн «Дурак» на 2–4 игроков: подкидной и переводной режимы, комнаты по коду. Играйте с друзьями прямо в браузере." />
+<meta name="theme-color" content="#4b1013" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="stylesheet" href="/css/base.css" />
+<link rel="stylesheet" href="/css/carpet.css" />
+<link rel="stylesheet" href="/css/cards.css" />
+<link rel="stylesheet" href="/css/game.css" />
 </head>
 <body>
-<div id="lobby">
-  <h1>ДУРАК</h1>
-  <div class="input-group"><input type="text" id="playerName" placeholder="Ваше имя" maxlength="12" value="Игрок"></div>
-  <label style="color:#e0d4ff; font-size:0.95em; margin:8px 0; display:block">Режим:</label>
-  <select id="modeSelect" style="padding:10px; border-radius:10px; border:none; background:rgba(255,255,255,0.1); color:#fff; width:220px">
-    <option value="podkidnoy">Подкидной</option>
-    <option value="perevodnoy">Переводной</option>
-  </select>
-  <label style="color:#e0d4ff; font-size:0.95em; margin:8px 0; display:block">Игроков (2-6):</label>
-  <select id="maxPlayersSelect" style="padding:10px; border-radius:10px; border:none; background:rgba(255,255,255,0.1); color:#fff; width:220px">
-    <option value="2">2</option><option value="3">3</option><option value="4" selected>4</option>
-    <option value="5">5</option><option value="6">6</option>
-  </select>
-  <button class="btn" onclick="createRoom()">🎲 Создать комнату</button>
-  <div style="margin-top:15px; color:rgba(255,255,255,0.8); font-size:0.95em">Доступные комнаты:</div>
-  <div id="roomsList" style="margin-top:8px; display:flex; flex-direction:column; gap:6px; max-width:320px"></div>
-  <p style="color:rgba(255,255,255,0.6); font-size:0.9em; margin-top:12px">Игра с ботами доступна в любой комнате</p>
+<div class="carpet" aria-hidden="true">
+  <div class="carpet__vignette"></div>
 </div>
 
-<div id="game" style="display:none">
-  <div class="top-bar">
-    <div class="turn-indicator" id="turnIndicator">Ожидание...</div>
-    <div class="trump-indicator">Козырь: <span class="trump-suit" id="trumpSuit">?</span> <span id="trumpCardDisplay"></span></div>
-    <button class="exit-btn" onclick="leaveRoom()">← В меню</button>
+<div class="app">
+  <section class="screen screen--home" id="screen-home">
+    <div class="home">
+      <header class="brand">
+        <div class="brand__mark" aria-hidden="true"><i>♠</i><i>♥</i></div>
+        <h1 class="brand__title">Дурак <span>онлайн</span></h1>
+        <p class="brand__subtitle">Бабушкин ковёр, атласные карты и друзья на связи</p>
+      </header>
+
+      <form class="panel" id="form-create" autocomplete="off" novalidate>
+        <label class="field">
+          <span class="field__label">Ваше имя</span>
+          <input class="input" id="input-name" name="name" type="text" maxlength="16" placeholder="Например, Маша" autocomplete="nickname" />
+        </label>
+
+        <div class="field">
+          <span class="field__label">Режим игры</span>
+          <div class="segmented" role="radiogroup" aria-label="Режим игры">
+            <label class="segmented__option">
+              <input type="radio" name="mode" value="classic" checked />
+              <span>Подкидной</span>
+            </label>
+            <label class="segmented__option">
+              <input type="radio" name="mode" value="transfer" />
+              <span>Переводной</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field__label">Игроков за столом</span>
+          <div class="segmented segmented--count" role="radiogroup" aria-label="Количество игроков">
+            <label class="segmented__option"><input type="radio" name="maxPlayers" value="2" checked /><span>2</span></label>
+            <label class="segmented__option"><input type="radio" name="maxPlayers" value="3" /><span>3</span></label>
+            <label class="segmented__option"><input type="radio" name="maxPlayers" value="4" /><span>4</span></label>
+          </div>
+        </div>
+
+        <button class="btn btn--primary" type="submit" id="btn-create">Создать комнату</button>
+      </form>
+
+      <div class="divider"><span>или</span></div>
+
+      <form class="panel panel--join" id="form-join" autocomplete="off" novalidate>
+        <label class="field field--inline">
+          <span class="field__label">Код комнаты</span>
+          <input class="input input--code" id="input-code" name="code" type="text" maxlength="4" placeholder="XXXX" inputmode="latin" spellcheck="false" />
+        </label>
+        <button class="btn btn--outline" type="submit" id="btn-join">Войти по коду</button>
+      </form>
+
+      <button class="link-btn" type="button" id="btn-rules">Как играть в «Дурака»</button>
+    </div>
+  </section>
+
+  <section class="screen screen--lobby" id="screen-lobby" hidden>
+    <div class="lobby">
+      <header class="lobby__head">
+        <button class="icon-btn" type="button" id="btn-lobby-back" title="Выйти из комнаты" aria-label="Выйти из комнаты">‹</button>
+        <div class="lobby__title">
+          <span class="lobby__label">Комната</span>
+          <strong class="lobby__code" id="lobby-code">----</strong>
+        </div>
+        <button class="icon-btn" type="button" id="btn-lobby-sound" title="Звук" aria-label="Переключить звук">♪</button>
+      </header>
+
+      <div class="panel lobby__panel">
+        <div class="lobby__meta">
+          <span class="chip" id="lobby-mode">Подкидной</span>
+          <span class="chip chip--quiet" id="lobby-seats">1 / 4</span>
+        </div>
+
+        <ol class="players" id="lobby-players"></ol>
+
+        <div class="lobby__invite">
+          <label class="field__label" for="lobby-link">Ссылка-приглашение</label>
+          <div class="copy-row">
+            <input class="input input--link" id="lobby-link" type="text" readonly value="" />
+            <button class="btn btn--outline" type="button" id="btn-copy">Скопировать</button>
+          </div>
+        </div>
+
+        <button class="btn btn--primary" type="button" id="btn-start" disabled>Начать игру</button>
+        <p class="hint" id="lobby-hint">Ждём игроков…</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen screen--game" id="screen-game" hidden>
+    <header class="hud">
+      <button class="icon-btn" type="button" id="btn-exit" title="Выйти из комнаты" aria-label="Выйти из комнаты">‹</button>
+      <div class="hud__info">
+        <span class="hud__code">Комната <b id="hud-code">----</b></span>
+        <span class="hud__mode" id="hud-mode">—</span>
+      </div>
+      <div class="hud__right">
+        <button class="icon-btn" type="button" id="btn-log" title="Журнал ходов" aria-label="Журнал ходов">≡</button>
+        <button class="icon-btn" type="button" id="btn-sound" title="Звук" aria-label="Переключить звук">♪</button>
+      </div>
+    </header>
+
+    <div class="game">
+      <div class="opponents" id="opponents"></div>
+      <p class="status-line" id="status-line">Раздача…</p>
+
+      <div class="table-area">
+        <div class="deck-zone" id="deck-zone"></div>
+        <div class="table-cards" id="table-cards"></div>
+      </div>
+
+      <div class="my-area">
+        <div class="actions" id="actions"></div>
+        <div class="my-hand" id="my-hand"></div>
+        <div class="my-seat" id="my-seat"></div>
+      </div>
+    </div>
+
+    <aside class="log-panel" id="log-panel" hidden>
+      <header class="log-panel__head">
+        <strong>Журнал</strong>
+        <button class="icon-btn" type="button" id="btn-log-close" aria-label="Закрыть журнал">×</button>
+      </header>
+      <ol class="log-panel__list" id="log-list"></ol>
+    </aside>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<div class="modal" id="modal-result" hidden>
+  <div class="modal__box">
+    <h2 class="modal__title" id="result-title">Партия окончена</h2>
+    <ol class="result__list" id="result-list"></ol>
+    <div class="modal__actions" id="result-actions"></div>
   </div>
+</div>
 
-  <div id="log" class="event-log"></p>
-
-  <div class="table">
-    <div class="players-row" id="playersRow"></div>
-    <div class="cards-on-table" id="cardsOnTable"></div>
-    <div class="deck-area">
-      <div class="card-back" id="trumpCardVisual" title="Козырь"></div>
-      <div class="deck-count" id="deckCount">0</div>
-      <div class="card-back" id="discardVisual" title="Сброс"></div>
+<div class="modal" id="modal-rules" hidden>
+  <div class="modal__box modal__box--wide">
+    <h2 class="modal__title">Правила</h2>
+    <div class="rules">
+      <p><b>Колода</b> — 54 карты: от двоек до тузов и два джокера. Джокер бьёт любую карту, красный старше чёрного, отбить джокера можно только старшим джокером.</p>
+      <p><b>Козырь</b> — карта под низом колоды. Первым ходит игрок с младшим козырем на руках.</p>
+      <p><b>Ход</b> — атакующий кладёт карту, защищающийся отбивает старшей картой той же масти или козырем. Подкидывать можно карты того же достоинства, что уже на столе.</p>
+      <p><b>Лимит</b> — не больше 6 карт за кон (5 в первом кону) и не больше, чем карт в руке защищающегося.</p>
+      <p><b>Переводной режим</b> — пока защищающийся не начал отбиваться, он может перевести атаку на следующего игрока картой того же достоинства.</p>
+      <p><b>Беру / Бито</b> — защищающийся забирает карты со стола, атакующий закрывает кон, когда все карты отбиты. Добор до 6 карт идёт по очереди.</p>
+      <p><b>Конец</b> — вышедшие из карт побеждают, последний игрок с картами становится дураком.</p>
+    </div>
+    <div class="modal__actions">
+      <button class="btn btn--primary" type="button" id="btn-rules-close">Понятно</button>
     </div>
   </div>
-
-  <div class="action-bar" id="actionBar">
-    <button class="action-btn btn-end" onclick="endAttack()" disabled>Бито</button>
-    <button class="action-btn btn-take" onclick="takeCards()" disabled>Беру</button>
-    <button class="action-btn btn-transfer" onclick="transferCard()" disabled>Перевести</button>
-  </div>
-
-  <div class="hand-area" id="hand"></div>
 </div>
-
-<div id="resultModal">
-  <div class="result-text" id="resultText">Игра окончена</div>
-  <button class="btn" onclick="leaveRoom()">В меню</button>
-</div>
-
-<div id="notification"></div>
 
 <script src="/socket.io/socket.io.js"></script>
-<script src="/client.js"></script>
+<script src="/js/sfx.js"></script>
+<script src="/js/cards-ui.js"></script>
+<script src="/js/app.js"></script>
 </body>
 </html>

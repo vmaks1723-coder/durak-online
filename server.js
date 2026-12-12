@@ -18,13 +18,13 @@ function playerFor(r,s){return r?.players.find(p=>p.id===s.data.playerId);}
 function notice(s,m){s.emit("notice",m);}
 function attach(r,s,p){p.socketId=s.id;p.connected=true;p.ip=clientIP(s);s.data.room=r.code;s.data.playerId=p.id;s.join(r.code);}
 function refreshPause(r){if(r.game&&r.game.phase==="playing"){r.paused=r.players.some(p=>!p.isBot&&!p.connected);if(r.paused&&!r.pauseAnnounced){io.to(r.code).emit("chat",{nick:"Система",text:"Игрок отключился. Матч приостановлен до его возвращения.",system:true});r.pauseAnnounced=true;}if(!r.paused&&r.pauseAnnounced){io.to(r.code).emit("chat",{nick:"Система",text:"Все игроки вернулись. Матч продолжается.",system:true});r.pauseAnnounced=false;}}}
-function roomList(){return [...rooms.values()].filter(r=>!r.game&&r.players.length<6).map(r=>({code:r.code,players:r.players.length,max:6,mode:r.mode,host:r.players[0]?.nick||"Игрок"}));}
+function roomList(){return [...rooms.values()].filter(r=>!r.game).map(r=>({code:r.code,players:r.players.length,mode:r.mode,host:r.players[0]?.nick||"Игрок"}));}
 function emitLists(){io.emit("roomList",roomList());}
 function canMove(r,s){if(!r?.game)return false;if(r.paused){notice(s,"Матч на паузе: ждём возвращения отключившегося игрока.");return false;}return true;}
 function botPlayer(r,id){return r.players.find(p=>p.id===id&&p.isBot);}
 function botDefense(g,id){const h=g.hands[id]||[];for(const p of g.table){if(p.defend)continue;const c=h.find(x=>x.joker||(p.attack.suit===x.suit&&x.value>p.attack.value)||(x.suit===g.trump&&!p.attack.joker&&p.attack.suit!==g.trump));if(c)return {cardId:c.id,targetId:p.id};}return null;}
 function botAttack(g,id){const h=g.hands[id]||[];if(!g.table.length)return h.slice().sort((a,b)=>a.value-b.value)[0];const ranks=new Set(g.table.flatMap(p=>[p.attack.rank,p.defend?.rank].filter(Boolean)));return h.find(c=>ranks.has(c.rank));}
-function scheduleBots(r,delay=850){
+function scheduleBots(r,delay=1800){
  clearTimeout(r.botTimer);if(!r.game||r.game.phase!=="playing"||r.paused)return;
  r.botTimer=setTimeout(()=>{const g=r.game;if(!g||r.paused||g.phase!=="playing")return;
   const d=botPlayer(r,g.defender);
@@ -46,7 +46,7 @@ io.on("connection",s=>{
  s.on("createSolo",({nick,token,bots=2,mode="podkidnoy"}={},cb=()=>{})=>{
   nick=String(nick||"").trim().slice(0,18);if(!nick)return cb({error:"Введи ник."});
   const human={id:crypto.randomUUID(),token:token||crypto.randomUUID(),nick,socketId:s.id,connected:true,ip:clientIP(s)};
-  const ps=[human];for(let i=1;i<=Math.max(1,Math.min(5,Number(bots)||2));i++)ps.push({id:crypto.randomUUID(),token:"bot-"+crypto.randomUUID(),nick:"Бот "+i,connected:true,isBot:true});
+  const ps=[human];for(let i=1;i<=Math.max(1,Number(bots)||2);i++)ps.push({id:crypto.randomUUID(),token:"bot-"+crypto.randomUUID(),nick:"Бот "+i,connected:true,isBot:true});
   let code;do{code=makeCode();}while(rooms.has(code));const r={code,players:ps,game:null,chat:[],mode,solo:true,paused:false};
   rooms.set(code,r);attach(r,s,human);r.game=startGame(ps,mode);cb({code,token:human.token,solo:true});emitRoom(r);emitLists();scheduleBots(r,1000);
  });
@@ -61,7 +61,7 @@ io.on("connection",s=>{
   let p=token&&r.players.find(x=>x.token===token&&!x.isBot);
   if(!p){const matches=r.players.filter(x=>!x.connected&&!x.isBot&&x.ip===clientIP(s));if(matches.length===1)p=matches[0];}
   if(p){attach(r,s,p);refreshPause(r);cb({code,token:p.token,reconnected:true,host:r.hostId===p.id});emitRoom(r);scheduleBots(r);return;}
-  if(r.game)return cb({error:"Игра уже началась. Новые игроки не принимаются."});if(r.players.length>=6)return cb({error:"В комнате уже 6 игроков."});
+  if(r.game)return cb({error:"Игра уже началась. Новые игроки не принимаются."});
   p={id:crypto.randomUUID(),token:crypto.randomUUID(),nick,connected:true,ip:clientIP(s)};r.players.push(p);attach(r,s,p);cb({code,token:p.token,host:r.hostId===p.id});emitRoom(r);emitLists();io.to(code).emit("chat",{nick:"Система",text:`${nick} присоединился к комнате.`,system:true});
  });
  s.on("startGame",({mode}={})=>{const r=roomBySocket(s);if(!r)return;if(r.hostId!==s.data.playerId)return notice(s,"Начать игру может создатель комнаты.");if(r.players.length<2)return notice(s,"Для игры нужно минимум 2 игрока.");r.mode=mode||r.mode;r.game=startGame(r.players,r.mode);r.paused=false;emitRoom(r);emitLists();scheduleBots(r);});

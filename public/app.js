@@ -21,7 +21,24 @@ $("voteBtn").onclick=()=>socket.emit("voteFinish");
 $("leaveBtn").onclick=()=>$("confirmExit").classList.remove("hidden");
 $("cancelExit").onclick=()=>$("confirmExit").classList.add("hidden");
 $("confirmExitBtn").onclick=()=>socket.emit("leaveRoom");
-$("emojiBtn").onclick=()=>$("emojiPicker").classList.toggle("hidden");
+$("emojiBtn").onclick=()=>{
+ const picker=$("emojiPicker");
+ const opening=picker.classList.contains("hidden");
+ picker.classList.toggle("hidden");
+ if(opening) positionEmojiMenu();
+};
+document.addEventListener("click",e=>{
+ if(!$("emojiPicker").contains(e.target)&&e.target!==$("emojiBtn"))$("emojiPicker").classList.add("hidden");
+});
+function positionEmojiMenu(){
+ const picker=$("emojiPicker"),items=picker.querySelectorAll(".emoji-choice");
+ const size=220,cx=size/2,cy=size/2,radius=82;
+ items.forEach((b,i)=>{
+   const a=(-Math.PI/2)+(Math.PI*2*i/items.length);
+   b.style.left=`${cx+Math.cos(a)*radius-19}px`;
+   b.style.top=`${cy+Math.sin(a)*radius-19}px`;
+ });
+}
 const emojis=["😂","😎","😭","🤡","🔥","👏","💀","❤️","👍","🤔","😡","🃏"];
 $("emojiPicker").innerHTML=emojis.map(e=>`<button type="button" class="emoji-choice">${e}</button>`).join("");
 $("emojiPicker").querySelectorAll("button").forEach(b=>b.onclick=()=>{socket.emit("emoji",b.textContent);$("emojiPicker").classList.add("hidden");});
@@ -52,7 +69,21 @@ function render(){
  $("pauseNotice").classList.toggle("hidden",!state.paused);
  const players=$("players");players.innerHTML="";
  const total=state.players.length;
- state.players.forEach((p,i)=>{const a=(2*Math.PI*i/total)-Math.PI/2;const x=50+43*Math.cos(a),y=50+37*Math.sin(a);const el=document.createElement("div");el.className=`seat ${p.id===me?"self":""} ${p.id===state.turn?"active":""}`;el.dataset.player=p.id;const connected=state.connected?.find(c=>c.id===p.id)?.connected!==false;el.style.left=`${x}%`;el.style.top=`${y}%`;el.innerHTML=`<span class="seat-name">${escapeHTML(p.nick)}${p.id===me?" (ты)":""}</span><span class="seat-count">${p.count} 🂠 ${connected?"":"· нет связи"}</span>`;players.append(el);});
+ const myIndex=Math.max(0,state.players.findIndex(p=>p.id===me));
+ const others=state.players.filter(p=>p.id!==me);
+ const seatPositions=new Map();
+ seatPositions.set(me,{x:50,y:88});
+ if(others.length===1) seatPositions.set(others[0].id,{x:50,y:20});
+ else if(others.length===2){
+   seatPositions.set(others[0].id,{x:21,y:53});
+   seatPositions.set(others[1].id,{x:79,y:53});
+ } else {
+   others.forEach((p,i)=>{
+     const angle=(205+(130*i/Math.max(1,others.length-1)))*Math.PI/180;
+     seatPositions.set(p.id,{x:50+43*Math.cos(angle),y:50+37*Math.sin(angle)});
+   });
+ }
+ state.players.forEach((p,i)=>{const pos=seatPositions.get(p.id)||{x:50,y:50};const x=pos.x,y=pos.y;const el=document.createElement("div");el.className=`seat ${p.id===me?"self":""} ${p.id===state.turn?"active":""}`;el.dataset.player=p.id;const connected=state.connected?.find(c=>c.id===p.id)?.connected!==false;el.style.left=`${x}%`;el.style.top=`${y}%`;el.innerHTML=`<span class="seat-name">${escapeHTML(p.nick)}${p.id===me?" (ты)":""}</span><span class="seat-count">${p.count} 🂠 ${connected?"":"· нет связи"}</span>`;players.append(el);});
  $("waitingPlayers").innerHTML=state.players.map(p=>`<div class="waiting-player"><span>${escapeHTML(p.nick)}</span><b>${p.count} карт</b></div>`).join("");
  $("startBtn").style.display=state.phase==="waiting"&&isHost?"block":"none";$("startModeLabel").style.display=state.phase==="waiting"&&isHost?"block":"none";
  $("hand").innerHTML=hand.map((c,i)=>{const mid=(hand.length-1)/2,d=i-mid,angle=hand.length>1?d*Math.min(5.2,27/hand.length):0,lift=Math.abs(d)*Math.min(3.2,18/Math.max(1,hand.length));return `<div class="hand-slot" style="--fan-angle:${angle}deg;--fan-lift:${lift}px;--card-z:${selected===c.id?100:i+1}">${cardHTML(c,selected===c.id?"selected":"",true)}</div>`;}).join("");

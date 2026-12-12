@@ -1,19 +1,27 @@
 const SUITS = ["♠", "♥", "♦", "♣"];
 const RANKS = ["6", "7", "8", "9", "10", "J", "Q", "K", "A"];
 function shuffle(a) { for (let i=a.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
-function createDeck(withJokers=true) {
-  const deck = SUITS.flatMap(suit => RANKS.map((rank,i)=>({id:`${rank}${suit}`,rank,suit,value:i,joker:false})));
-  if (withJokers) deck.push(
-    {id:"JOKER_RED",rank:"JOKER",suit:"🃏",color:"red",value:99,joker:true},
-    {id:"JOKER_BLACK",rank:"JOKER",suit:"🃏",color:"black",value:100,joker:true}
-  );
+function createDeck(withJokers=true, playerCount=2) {
+  // A larger room gets additional full decks, so every player can still receive six cards.
+  const packs = Math.max(1, Math.ceil((playerCount * 6) / 38));
+  const deck = [];
+  for (let pack=0; pack<packs; pack++) {
+    const suffix = packs > 1 ? `_${pack+1}` : "";
+    deck.push(...SUITS.flatMap(suit => RANKS.map((rank,i)=>({
+      id:`${rank}${suit}${suffix}`,rank,suit,value:i,joker:false
+    }))));
+    if (withJokers) deck.push(
+      {id:`JOKER_RED${suffix}`,rank:"JOKER",suit:"🃏",color:"red",value:99,joker:true},
+      {id:`JOKER_BLACK${suffix}`,rank:"JOKER",suit:"🃏",color:"black",value:100,joker:true}
+    );
+  }
   return shuffle(deck);
 }
 function createGame(players, mode="podkidnoy") {
  return {players:players.map(p=>({id:p.id,nick:p.nick})),hands:{},deck:[],trump:null,table:[],attacker:null,defender:null,phase:"playing",turn:null,winner:null,loser:null,mode,votes:{},roundStarted:Date.now()};
 }
 function startGame(players, mode="podkidnoy") {
- const g=createGame(players,mode); g.deck=createDeck(true);
+ const g=createGame(players,mode); g.deck=createDeck(true, players.length);
  for(const p of players)g.hands[p.id]=[];
  for(let n=0;n<6;n++)for(const p of players)g.hands[p.id].push(g.deck.pop());
  g.trump=g.deck[g.deck.length-1]?.suit||"♠";

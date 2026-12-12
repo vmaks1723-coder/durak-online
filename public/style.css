@@ -217,3 +217,77 @@ button:not(:disabled):active{transform:translateY(1px) scale(.98)}
  .seat-count{font-size:8px}.game-message{left:12%;right:12%;bottom:12%;font-size:10px}
  .room-row{font-size:10px}
 }
+
+
+/* Unified playing surface and repaired form controls */
+select{
+  display:block;width:100%;max-width:100%;margin-top:7px;
+  padding:13px 42px 13px 13px;border:1px solid #ffffff24;border-radius:9px;
+  background:#0e120f;color:#f7ecd9;font:inherit;line-height:1.35;
+  outline:none;appearance:auto;min-width:0;
+}
+select:focus{border-color:#d6ae77}
+label select{box-shadow:0 3px 12px #0002}
+.table-area{
+  background-color:#315b43;
+  background-image:
+    radial-gradient(ellipse at 50% 45%,#3b694b 0%,#315b43 68%,#294b38 100%),
+    repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 4px);
+  border:1px solid #ffffff20;border-radius:18px;
+  box-shadow:inset 0 0 0 1px #ffffff0b,inset 0 0 45px #10281b66,0 12px 30px #0005;
+}
+.table-area:after{display:none!important}
+.table-area .table-top,.table-area .players,.table-area .felt-center,.table-area .game-message{z-index:3}
+.players{position:absolute;inset:0;margin:0;pointer-events:none}
+.seat{pointer-events:auto;min-width:88px;max-width:150px}
+.seat.self{border-color:#f0c77e;box-shadow:0 0 0 2px #f0c77e33,0 4px 12px #0007}
+.felt-center{left:18%;right:18%;top:29%;bottom:20%}
+
+/* Circular emoji picker */
+.hand-panel{position:relative}
+.emoji-picker{
+  position:absolute;right:10px;bottom:66px;z-index:40;
+  width:220px;height:220px;padding:0;border:1px solid #d5b17b88;
+  border-radius:50%;background:radial-gradient(circle,#29352d 0 38%,#171b18 70%);
+  box-shadow:0 14px 35px #000b,inset 0 0 0 7px #ffffff08;
+  display:block;
+}
+.emoji-choice{
+  position:absolute;width:38px;height:38px;padding:0;display:grid;place-items:center;
+  border-radius:50%;font-size:21px;background:#303b32;border:1px solid #d5b17b88;
+  box-shadow:0 3px 9px #0008;
+}
+.emoji-choice:hover{background:#a33f32;transform:scale(1.12)!important}
+.emoji-picker:before{
+  content:"☺";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  color:#e7c68e;font-size:32px;opacity:.8;pointer-events:none;
+}
+
+/* More substantial deck stack and trump card */
+.deck-info{position:relative;gap:9px}
+.deck-stack{
+  width:37px;height:53px;position:relative;display:inline-block;margin-right:3px;
+  border-radius:5px;background:linear-gradient(135deg,#f3e5c7,#cdb58c);
+  border:1px solid #f1dfba;box-shadow:2px 2px 0 #9c8058,4px 4px 0 #d9c39d,6px 7px 9px #07150d88;
+}
+.deck-stack:before{
+  content:"";position:absolute;inset:4px;border:1px solid #8e6844;border-radius:2px;
+  background:repeating-linear-gradient(45deg,#7c332b 0 3px,#ead7b4 3px 5px,#7c332b 5px 8px);
+  box-shadow:inset 0 0 0 2px #f4e8d0;
+}
+.deck-stack:after{
+  content:"♠";position:absolute;inset:0;display:grid;place-items:center;
+  color:#f3e4c4;text-shadow:0 1px 3px #24170f;font:700 19px Georgia;
+}
+.mini-card{
+  position:relative;border:1px solid #fff4dc;
+  background:linear-gradient(135deg,#fff8e9,#e7d7b8);
+  box-shadow:2px 2px 0 #d1c1a8,4px 4px 0 #9e8a6e,0 8px 12px #102015;
+}
+.mini-card:after{content:"";position:absolute;inset:4px;border:1px solid #b69b6b;border-radius:3px;pointer-events:none}
+@media(max-width:700px){
+  .table-area{background-image:radial-gradient(ellipse at 50% 45%,#3b694b 0%,#315b43 68%,#294b38 100%)}
+  .seat{min-width:64px;max-width:105px}
+  .felt-center{left:12%;right:12%;top:31%;bottom:23%}
+  .emoji-picker{right:4px;bottom:68px;transform:scale(.92);transform-origin:bottom right}
+}

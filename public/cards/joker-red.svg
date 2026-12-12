@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 340">
+ <defs><linearGradient id="p" x2="0" y2="1"><stop stop-color="#fff5df"/><stop offset="1" stop-color="#e3d1ae"/></linearGradient><linearGradient id="c" x2="1" y2="1"><stop stop-color="#a92e37"/><stop offset="1" stop-color="#17191c"/></linearGradient></defs>
+ <rect x="3" y="3" width="234" height="334" rx="18" fill="url(#p)" stroke="#8b714d" stroke-width="5"/>
+ <path d="M25 25H215V315H25Z" fill="none" stroke="#b69a6b" stroke-width="2"/>
+ <circle cx="120" cy="155" r="77" fill="url(#c)" stroke="#b68e4e" stroke-width="5"/>
+ <path d="M58 103L82 39L120 79L158 39L182 103L163 123L77 123Z" fill="#a92e37" stroke="#e2c58a" stroke-width="5"/>
+ <circle cx="92" cy="139" r="11" fill="#fff1d2"/><circle cx="148" cy="139" r="11" fill="#fff1d2"/>
+ <path d="M94 181Q120 202 146 181" fill="none" stroke="#fff1d2" stroke-width="8" stroke-linecap="round"/>
+ <path d="M82 220L120 198L158 220L144 266L96 266Z" fill="#a92e37" stroke="#b68e4e" stroke-width="4"/>
+ <text x="120" y="255" font-size="38" text-anchor="middle" fill="#fff1d2">★</text>
+ <text x="120" y="302" font-family="Georgia" font-size="17" font-weight="bold" text-anchor="middle" fill="#423323">JOKER</text></svg>

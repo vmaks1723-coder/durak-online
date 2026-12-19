@@ -356,3 +356,51 @@ footer{color:#eaf7ff;text-shadow:0 1px 3px #12364d}
 .boot-intro.boot-crack{opacity:0;transform:scale(1.08);clip-path:polygon(0 0,48% 0,51% 42%,100% 35%,100% 100%,56% 100%,50% 59%,0 66%)}
 @media(max-width:900px){.layout{grid-template-columns:1fr}.side-column{display:grid;grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.shell{padding:12px}.topbar{padding:10px}.lobby{padding:22px;margin:4vh auto}.lobby h1{font-size:30px}.table-area{min-height:440px;padding:17px 12px;border-radius:12px}.felt-center{left:12%;right:12%;top:31%;bottom:23%}.seat{min-width:64px;max-width:105px;padding:5px 7px}.side-column{display:flex}.hand-panel{padding:10px}}
+
+/* Windows 7 green Aero theme + classic desktop wallpaper */
+:root{--ink:#eaffef;--muted:#a9d8b8;--red:#39d36b;--felt:#174f31;--felt2:#0b3821;--panel:#082719;--line:#72f5a45c}
+body{color:#eaffef;background:#0752a4 url('/windows7-wallpaper.png') center center/cover fixed no-repeat;font-family:'Segoe UI',Tahoma,sans-serif}
+body:before{opacity:.12;background:radial-gradient(ellipse at 70% 20%,#b5fff033,transparent 45%),linear-gradient(135deg,#001c4a22,#00d76b12);mask-image:none}
+.shell{max-width:1450px}
+.panel,.hand-panel{background:linear-gradient(135deg,#0b3b27e8,#062719e8);border:1px solid #a8ffd18a;border-radius:10px;box-shadow:0 12px 35px #001c2e66,inset 0 1px #ffffff38;backdrop-filter:blur(14px)}
+button{font-family:'Segoe UI',Tahoma,sans-serif;color:#effff4;background:linear-gradient(#287a4c,#10532f);border:1px solid #8ce8ad;border-radius:5px;box-shadow:inset 0 1px #ffffff55,0 2px 5px #001b0d55}
+button:hover:not(:disabled){border-color:#d3ffe0;background:linear-gradient(#399c60,#17643b)}
+.primary{background:linear-gradient(#5be17f,#168b43);border-color:#baffc8;color:#052b14;text-shadow:0 1px #ffffff77;font-weight:800}
+.danger{background:linear-gradient(#bd4c4c,#792626);border-color:#f5a0a0}
+input,select{background:#031d13;color:#eaffef;border:1px solid #65c98a;border-radius:5px}
+input:focus,select:focus{border-color:#baffc8;box-shadow:0 0 0 2px #4de77b33}
+.brand-mark{background:linear-gradient(145deg,#65e78a,#087537);color:#06391a;border:1px solid #b5ffc7;box-shadow:0 4px 16px #001b0d88}
+.brand small,.muted,.hint{color:#b4dfc0}
+.room-badge,.eyebrow{color:#b8ffca}
+.room-badge{border-color:#8ce8ad;background:#07351fbb}
+.table-area{border:7px solid #0a6a37;border-radius:18px;background-color:#0a512b;background-image:radial-gradient(ellipse at 50% 42%,#258a4b 0,#126136 56%,#07381f 100%);box-shadow:inset 0 0 0 2px #a5f5b566,inset 0 0 55px #001d0c,0 15px 35px #00182c88}
+.table-area:after{border-color:#a9ffc25c}
+.table-top h2,.hand-heading h3,.panel h3{font-family:'Segoe UI',Tahoma,sans-serif;color:#edfff2}
+.game-message{color:#caffd5;font-weight:600;text-align:left;margin:6px 0 0;max-width:780px;font-size:12px;line-height:1.45}
+.table-heading{min-width:0;max-width:calc(100% - 150px)}
+.deck-info{color:#eaffef}.deck-info small{color:#c3e8cd}.deck-info span:last-child{border-color:#8ce8ad;background:#063a22aa}
+.player-chip{background:#052b1bdc;border-color:#76d99b;color:#effff4}.player-chip.self{background:#08743a}.player-avatar{background:#8ff0aa;color:#07351d}
+.seat{background:linear-gradient(#0b5633e8,#052d1be8)!important;border-color:#83e5a5!important;color:#effff4!important;box-shadow:0 4px 12px #00170b99!important}
+.seat.active{border-color:#d0ff72!important;box-shadow:0 0 0 2px #baff5a55,0 4px 12px #00170b99!important}
+.game-actions button{min-width:130px}
+.invite-code{color:#aaffc0}.live-dot{color:#9cffb1}
+.chat-line b{color:#8df5a8}.chat-line span{color:#e4ffeb}
+.toast{background:#07351f;border-color:#8ce8ad;color:#effff4}
+.table-top{align-items:flex-start;gap:14px}
+/* The intro breaks into visible glass-like fragments before the desktop appears. */
+.boot-intro{background:radial-gradient(ellipse at 50% 48%,#073d22,#010b06 72%);color:#75ff9c}
+.boot-terminal{border:1px solid #39db70;background:linear-gradient(145deg,#031c10f2,#010b06f5);box-shadow:0 0 45px #00ff7655,inset 0 0 45px #00ff7518}
+.boot-title{color:#9dffb8;border-color:#24a653}
+.boot-start{color:#9dffb8}
+.boot-intro.boot-crack{opacity:1;transform:none;clip-path:none;animation:boot-impact .22s ease-out forwards}
+.boot-intro.boot-crack .boot-terminal,.boot-intro.boot-crack .boot-start{animation:boot-fracture .7s ease-in forwards}
+.boot-intro.boot-crack:before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(circle at 50% 48%,#eaffff 0,#b9fff4aa 3%,#ffffff22 14%,transparent 42%);animation:impact-flash .42s ease-out forwards}
+.boot-shards{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.glass-shard{position:absolute;inset:-4%;display:block;background:linear-gradient(135deg,#efffffaa 0%,#6fdcff55 18%,#ffffff0a 50%,#baffdf44 100%);border:1px solid #eaffff99;box-shadow:inset 0 0 30px #ffffff55,0 0 18px #65dfff55;backdrop-filter:blur(2px);opacity:0;transform:translate(0,0) rotate(0) scale(1);}
+.boot-intro.boot-crack .glass-shard{animation:glass-fly 1.05s cubic-bezier(.15,.7,.25,1) forwards}
+.glass-shard:nth-child(2){animation-delay:.025s!important}.glass-shard:nth-child(3){animation-delay:.05s!important}.glass-shard:nth-child(4){animation-delay:.075s!important}.glass-shard:nth-child(5){animation-delay:.1s!important}.glass-shard:nth-child(6){animation-delay:.125s!important}
+@keyframes boot-impact{0%{filter:brightness(1)}25%{filter:brightness(2.4)}100%{filter:brightness(1.2)}}
+@keyframes impact-flash{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
+@keyframes glass-fly{0%{opacity:0;transform:translate(0,0) rotate(0) scale(1)}12%{opacity:1}100%{opacity:0;transform:translate(var(--shard-x,120px),var(--shard-y,-140px)) rotate(var(--shard-r,25deg)) scale(.72)}}
+@keyframes boot-fracture{0%{opacity:1;filter:blur(0)}100%{opacity:0;filter:blur(8px);transform:scale(.94)}}
+@media(max-width:700px){.table-heading{max-width:calc(100% - 100px)}.game-message{font-size:10px}.table-top{gap:8px}}

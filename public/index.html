@@ -3,6 +3,7 @@
 <body>
 <div id="bootIntro" class="boot-intro" aria-label="Запуск Дурак Онлайн">
   <div class="boot-scanlines"></div>
+  <div class="boot-shards" aria-hidden="true"></div>
   <div class="boot-terminal"><div class="boot-title">LLEYN SYSTEM / DURAK ONLINE</div><div id="bootLines"></div><span class="boot-cursor">_</span></div>
   <div class="boot-start">INITIALIZING CARD TABLE</div>
 </div>
@@ -15,8 +16,8 @@
 <div class="room-browser"><div class="panel-heading"><h3>Открытые комнаты</h3><button id="refreshRooms">Обновить</button></div><div id="roomList" class="room-list"><span class="muted">Загружаем комнаты…</span></div></div>
 <details class="join-manual"><summary>Войти по коду приглашения</summary><input id="roomCode" maxlength="6" placeholder="Код комнаты"><button id="joinBtn" class="wide">Войти</button></details><p id="lobbyError" class="error"></p></section>
 <section id="game" class="hidden"><div class="layout"><div class="main-column">
-<section class="table-area" id="tableArea"><div class="table-top"><div><span class="eyebrow">ИГРОВОЙ СТОЛ</span><h2 id="status">Ожидание игроков</h2><div id="pauseNotice" class="pause-notice hidden">⏸ Матч приостановлен — ждём игрока</div></div><div class="deck-info"><span class="deck-stack" aria-hidden="true"></span><span id="deckCount">38</span><small>в колоде</small><span id="trumpBadge">Козырь —</span></div></div>
-<div id="players" class="players"></div><div class="felt-center"><div id="trumpCard" class="trump-stack"></div><div id="tableCards" class="table-cards"><span class="empty-table">Здесь будут карты</span></div></div><div id="gameMessage" class="game-message">Ждём игроков…</div></section>
+<section class="table-area" id="tableArea"><div class="table-top"><div class="table-heading"><span class="eyebrow">ИГРОВОЙ СТОЛ</span><h2 id="status">Ожидание игроков</h2><div id="gameMessage" class="game-message">Ждём игроков…</div><div id="pauseNotice" class="pause-notice hidden">⏸ Матч приостановлен — ждём игрока</div></div><div class="deck-info"><span class="deck-stack" aria-hidden="true"></span><span id="deckCount">38</span><small>в колоде</small><span id="trumpBadge">Козырь —</span></div></div>
+<div id="players" class="players"></div><div class="felt-center"><div id="trumpCard" class="trump-stack"></div><div id="tableCards" class="table-cards"><span class="empty-table">Здесь будут карты</span></div></div></section>
 <section class="hand-panel"><div class="hand-heading"><h3>Твои карты</h3><span id="handCount" class="muted">0 карт</span></div><div class="drag-hint">Перетащи карту на стол или выбери её и нажми действие</div><div id="hand" class="hand"></div>
 <div class="game-actions"><button id="attackBtn" class="primary" disabled>Атаковать / подкинуть</button><button id="defendBtn" disabled>Отбиться</button><button id="transferBtn" disabled>Перевести</button><button id="takeBtn" class="danger" disabled>Взять карты</button><button id="voteBtn" disabled>Голосовать: Бито</button><button id="leaveBtn" class="exit-btn">Выйти из игры</button><button id="emojiBtn">Эмоции ☺</button></div>
 <div id="emojiPicker" class="emoji-picker hidden"></div></section></div>

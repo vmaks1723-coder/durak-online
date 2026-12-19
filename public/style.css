@@ -291,3 +291,68 @@ label select{box-shadow:0 3px 12px #0002}
   .felt-center{left:12%;right:12%;top:31%;bottom:23%}
   .emoji-picker{right:4px;bottom:68px;transform:scale(.92);transform-origin:bottom right}
 }
+
+
+/* ==========================================================
+   WINDOWS 7 AERO GLASS RESKIN — preserves original card faces
+   ========================================================== */
+:root{--ink:#17263a;--muted:#52677f;--red:#a92d32;--felt:#285c70;--felt2:#1d465b;--panel:#eaf3fb;--line:#ffffffa8}
+html{min-height:100%;background:#10263b}
+body{color:#17283c;font-family:"Segoe UI",Tahoma,sans-serif;background:linear-gradient(145deg,#173b5b 0%,#6b9fbd 42%,#d4e5ef 100%);background-attachment:fixed}
+body:before{opacity:.22;background:radial-gradient(ellipse at 50% 0%,#fff 0,transparent 58%),repeating-linear-gradient(135deg,#ffffff08 0 2px,transparent 2px 6px);mask-image:none}
+.shell{max-width:1500px;padding:24px 30px 34px}
+.topbar{padding:12px 17px;margin-bottom:20px;border:1px solid #ffffffd9;border-radius:13px;background:linear-gradient(180deg,#ffffffb8,#cfe4f2a8 48%,#8fb6d0a8);box-shadow:0 2px 0 #ffffff9c inset,0 12px 28px #102d4766;backdrop-filter:blur(18px)}
+.brand-mark{border-radius:8px;background:linear-gradient(#6ba4ca,#1f5a85);border:1px solid #d7efff;box-shadow:0 1px 3px #153d5d}
+.brand b{color:#18334d;letter-spacing:2px}.brand small{color:#476984;letter-spacing:1px}
+.room-badge,.eyebrow{color:#285c82;letter-spacing:1.3px}
+.panel,.hand-panel{background:linear-gradient(145deg,#f8fcffe8,#dcecf7d9);border:1px solid #fff;box-shadow:0 1px 0 #fff inset,0 8px 26px #173a5660;backdrop-filter:blur(16px);border-radius:12px;color:#18324a}
+.lobby{max-width:560px;padding:34px;margin:5vh auto 10vh}
+.lobby h1{font-family:"Segoe UI",Tahoma,sans-serif;font-size:38px;letter-spacing:-1.3px;color:#193b59}
+.lobby h1 em{color:#2477a8;font-style:normal}
+.muted,.hint{color:#526b80}
+label{color:#294c68;font-weight:600}
+input,select{background:linear-gradient(#fff,#eaf3f9);color:#18324a;border:1px solid #8daec5;border-radius:5px;box-shadow:0 1px 2px #1a45651a inset}
+input:focus,select:focus{border-color:#3a8fc2;box-shadow:0 0 0 3px #65b9e855}
+button{color:#183650;border:1px solid #7fa8c3;border-radius:5px;background:linear-gradient(#fff,#dcebf5 48%,#c2d9e9);box-shadow:0 1px 0 #fff inset,0 1px 2px #23445a55;text-shadow:0 1px #fff;font:600 13px "Segoe UI",Tahoma,sans-serif}
+button:hover:not(:disabled){border-color:#3c8fbe;filter:brightness(1.04);box-shadow:0 0 0 2px #70bce755,0 2px 5px #254a6655}
+.primary{color:#fff;text-shadow:0 -1px #174c70;border:1px solid #1e638e;background:linear-gradient(#78c4eb,#3189bd 48%,#1d6595);box-shadow:0 1px 0 #ffffff80 inset,0 2px 4px #143b5b66}
+.danger,.exit-btn{color:#fff;text-shadow:0 -1px #742a2a;border:1px solid #9d4444;background:linear-gradient(#ed9993,#c65350 50%,#a93737)}
+.layout{gap:16px;grid-template-columns:minmax(0,1fr) 320px}
+.table-area{min-height:560px;padding:26px 30px;border:1px solid #e8f8ff;border-radius:17px;background:radial-gradient(ellipse at 50% 43%,#4c91a3 0%,#28677d 65%,#17475e 100%);box-shadow:0 1px 0 #fff inset,0 0 0 5px #8fb9d0,0 0 0 7px #e6f4fb,0 16px 35px #0b2d4566;overflow:hidden}
+.table-area:before{content:"";position:absolute;inset:8px;border:1px solid #d9f3ff70;border-radius:11px;pointer-events:none}
+.table-area:after{display:none!important}
+.table-top h2{font:600 21px "Segoe UI",Tahoma,sans-serif;color:#f5fbff;text-shadow:0 2px 4px #092f43}
+.table-top .eyebrow{color:#c8edff}.deck-info{color:#f4fbff;text-shadow:0 1px 3px #092f43}
+.deck-info small{color:#d8f0fa}.deck-info span:last-child{border:1px solid #d5f1ff88;background:#123e5577}
+.seat{border:1px solid #d9f3ff;background:linear-gradient(#e9f7ffed,#8cb9d4ed);color:#153b55;border-radius:7px;box-shadow:0 2px 8px #082c4477;text-shadow:0 1px #fff;font-weight:700}
+.seat.self{background:linear-gradient(#fff3d4,#e8b96d);border-color:#fff4d2;color:#583b16}
+.seat.active{box-shadow:0 0 0 3px #bdeaff,0 4px 14px #062d4777}
+.seat-name{letter-spacing:.7px;font-size:10px}.seat-count{color:#345a73}
+.felt-center{left:18%;right:18%;top:29%;bottom:20%}
+.game-message{color:#f5fbff;text-shadow:0 2px 5px #082c44;font-weight:700}
+.pause-notice{background:linear-gradient(#f4c77c,#b9752d);color:#fff;border:1px solid #ffe4b2}
+.hand-panel{padding:16px;border-radius:12px}.hand-heading h3,.panel h3{color:#1d405c}
+.drag-hint{color:#5d7488}.hand{scrollbar-width:thin;scrollbar-color:#77a9c5 #d8e8f2}
+.playing-card{box-shadow:0 5px 12px #092c4770;border-color:#a88f68}
+.playing-card.selected,.hand-slot .playing-card.selected{border:2px solid #e7ae42;box-shadow:0 12px 25px #092c4770,0 0 0 3px #ffdc8a88}
+.room-panel,.chat-panel{background:linear-gradient(145deg,#f8fcffed,#d9eaf5e8)}
+.invite-code{color:#1e5b82;background:linear-gradient(#fff,#d7eaf6);border:1px solid #8eafc5;border-radius:6px}
+.live-dot{color:#27844c}.chat-messages{background:#f8fcff;border:1px solid #a9c5d8;border-radius:6px;color:#18324a}
+.chat-line{border-bottom:1px solid #d6e5ee}.chat-line b{color:#1c6996}.chat-line.system{color:#647c8d}
+#chatForm input{background:#fff}.modal{background:#0b2947a8;backdrop-filter:blur(7px)}
+.modal-card{background:linear-gradient(145deg,#f9fdff,#d8eaf6);color:#18324a;border:1px solid #fff;border-radius:12px;box-shadow:0 20px 60px #082b4777}
+.modal-card h3{font:600 22px "Segoe UI",Tahoma,sans-serif;color:#1b4564}.modal-card p{color:#4d667a}
+.toast{background:linear-gradient(#f9fdff,#d6e9f5);color:#173b56;border:1px solid #fff;box-shadow:0 8px 24px #082b4766}
+footer{color:#eaf7ff;text-shadow:0 1px 3px #12364d}
+.emoji-picker{background:radial-gradient(circle,#e6f5ff 0 38%,#8ebbd5 72%);border:1px solid #fff;box-shadow:0 14px 35px #082b4777,inset 0 0 0 7px #ffffff80}
+.emoji-choice{background:linear-gradient(#fff,#c8e1f1);border:1px solid #78a8c4}
+.emoji-picker:before{color:#276487}
+.boot-intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at center,#071b17,#020806 70%);color:#6bff9a;font:14px/1.8 Consolas,"Courier New",monospace;transition:opacity .55s,transform .55s;}
+.boot-scanlines{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 3px,#0008 4px 5px);opacity:.28}
+.boot-terminal{position:relative;width:min(680px,86vw);min-height:220px;padding:25px 28px;border:1px solid #1e8d55;background:#03130ee8;box-shadow:0 0 35px #00ff7555,inset 0 0 35px #00ff7510}
+.boot-title{margin-bottom:20px;color:#c0ffd2;letter-spacing:2px;border-bottom:1px solid #1c7546;padding-bottom:10px}
+.boot-start{position:absolute;bottom:9vh;color:#b8ffd0;font-size:11px;letter-spacing:4px;opacity:.7}
+.boot-cursor{animation:boot-blink .7s steps(2) infinite}@keyframes boot-blink{50%{opacity:0}}
+.boot-intro.boot-crack{opacity:0;transform:scale(1.08);clip-path:polygon(0 0,48% 0,51% 42%,100% 35%,100% 100%,56% 100%,50% 59%,0 66%)}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.side-column{display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.shell{padding:12px}.topbar{padding:10px}.lobby{padding:22px;margin:4vh auto}.lobby h1{font-size:30px}.table-area{min-height:440px;padding:17px 12px;border-radius:12px}.felt-center{left:12%;right:12%;top:31%;bottom:23%}.seat{min-width:64px;max-width:105px;padding:5px 7px}.side-column{display:flex}.hand-panel{padding:10px}}

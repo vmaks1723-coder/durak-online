@@ -1,6 +1,15 @@
 const socket=io(),$=id=>document.getElementById(id);
 let me=null,room=null,state=null,hand=[],selected=null,selectedTarget=null,isHost=false,roomMode="podkidnoy",emojiTimers={};
 const params=new URLSearchParams(location.search);
+// Windows 7-inspired terminal startup sequence.
+(()=>{
+ const intro=$("bootIntro"),lines=$("bootLines");
+ if(!intro||!lines)return;
+ const messages=["BOOT SEQUENCE STARTED","LOADING CARD ENGINE ........ OK","CONNECTING TO GAME SERVER ... READY","RESTORING TABLE INTERFACE ... OK","AERO GLASS SESSION .......... ACTIVE"];
+ let i=0;
+ const tick=()=>{if(i<messages.length){const row=document.createElement("div");row.textContent=`> ${messages[i++]}`;lines.append(row);setTimeout(tick,390);}else{setTimeout(()=>{intro.classList.add("boot-crack");setTimeout(()=>intro.remove(),850);},420);}};
+ setTimeout(tick,220);
+})();
 let token=localStorage.getItem("durakToken")||"",nickSaved=localStorage.getItem("durakNick")||"";
 $("nick").value=nickSaved;
 function toast(m){$("toast").textContent=m;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2600);}
@@ -83,7 +92,7 @@ function render(){
      seatPositions.set(p.id,{x:50+43*Math.cos(angle),y:50+37*Math.sin(angle)});
    });
  }
- state.players.forEach((p,i)=>{const pos=seatPositions.get(p.id)||{x:50,y:50};const x=pos.x,y=pos.y;const el=document.createElement("div");el.className=`seat ${p.id===me?"self":""} ${p.id===state.turn?"active":""}`;el.dataset.player=p.id;const connected=state.connected?.find(c=>c.id===p.id)?.connected!==false;el.style.left=`${x}%`;el.style.top=`${y}%`;el.innerHTML=`<span class="seat-name">${escapeHTML(p.nick)}${p.id===me?" (ты)":""}</span><span class="seat-count">${p.count} 🂠 ${connected?"":"· нет связи"}</span>`;players.append(el);});
+ state.players.forEach((p,i)=>{const pos=seatPositions.get(p.id)||{x:50,y:50};const x=pos.x,y=pos.y;const el=document.createElement("div");el.className=`seat ${p.id===me?"self":""} ${p.id===state.turn?"active":""}`;el.dataset.player=p.id;const connected=state.connected?.find(c=>c.id===p.id)?.connected!==false;el.style.left=`${x}%`;el.style.top=`${y}%`;const role=p.id===me?"ТЫ":p.id===state.defender?"ЗАЩИЩАЕТСЯ":p.id===state.attacker?"АТАКУЕТ":p.id===state.turn?"ХОДИТ":"ОЖИДАЕТ";el.innerHTML=`<span class="seat-name">${role}</span><span class="seat-count">${p.count} карт ${connected?"":"· нет связи"}</span>`;players.append(el);});
  $("waitingPlayers").innerHTML=state.players.map(p=>`<div class="waiting-player"><span>${escapeHTML(p.nick)}</span><b>${p.count} карт</b></div>`).join("");
  $("startBtn").style.display=state.phase==="waiting"&&isHost?"block":"none";$("startModeLabel").style.display=state.phase==="waiting"&&isHost?"block":"none";
  $("hand").innerHTML=hand.map((c,i)=>{const mid=(hand.length-1)/2,d=i-mid,angle=hand.length>1?d*Math.min(5.2,27/hand.length):0,lift=Math.abs(d)*Math.min(3.2,18/Math.max(1,hand.length));return `<div class="hand-slot" style="--fan-angle:${angle}deg;--fan-lift:${lift}px;--card-z:${selected===c.id?100:i+1}">${cardHTML(c,selected===c.id?"selected":"",true)}</div>`;}).join("");

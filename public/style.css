@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
 :root{--ink:#f7ecd9;--muted:#c9b99d;--red:#c94c3b;--felt:#315b43;--felt2:#244633;--panel:#171b18;--line:#ffffff20}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;background:#191714;background-image:radial-gradient(ellipse at center,#594b36 0,#30291f 58%,#171512 100%);min-height:100vh}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background:repeating-linear-gradient(45deg,transparent 0 8px,#c5a36b18 9px 10px),repeating-linear-gradient(-45deg,transparent 0 8px,#c5a36b18 9px 10px);mask-image:radial-gradient(ellipse,#000 20%,transparent 90%)}
@@ -404,3 +403,89 @@ input:focus,select:focus{border-color:#baffc8;box-shadow:0 0 0 2px #4de77b33}
 @keyframes glass-fly{0%{opacity:0;transform:translate(0,0) rotate(0) scale(1)}12%{opacity:1}100%{opacity:0;transform:translate(var(--shard-x,120px),var(--shard-y,-140px)) rotate(var(--shard-r,25deg)) scale(.72)}}
 @keyframes boot-fracture{0%{opacity:1;filter:blur(0)}100%{opacity:0;filter:blur(8px);transform:scale(.94)}}
 @media(max-width:700px){.table-heading{max-width:calc(100% - 100px)}.game-message{font-size:10px}.table-top{gap:8px}}
+
+/* Green Windows 7 Aero window chrome and final layout fixes */
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif!important}
+button,input,select{font-family:"Segoe UI",Tahoma,Arial,sans-serif!important}
+.game-window{position:relative;min-width:0;border:1px solid #a7e8c2;border-radius:9px 9px 5px 5px;background:linear-gradient(180deg,#c5f3d9aa,#17623bc9 42px,#07371feF 43px);box-shadow:0 12px 35px #001b0d99,0 1px 0 #fff9 inset;overflow:hidden;backdrop-filter:blur(16px)}
+.window-titlebar{height:43px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 7px 0 12px;background:linear-gradient(180deg,#e8fff4c9 0%,#8fe0b5b8 45%,#237c4dc9 100%);border-bottom:1px solid #b5f2cc;color:#07351d;text-shadow:0 1px #fff9;user-select:none}
+.window-caption{display:flex;align-items:center;gap:9px;min-width:0;flex:1;font-size:13px}.window-caption strong{white-space:nowrap;font-weight:600}.window-app-icon{width:22px;height:22px;display:grid;place-items:center;border-radius:5px;background:linear-gradient(#8dffae,#168a45);border:1px solid #effff3;color:#06421f;box-shadow:0 1px 4px #06351c66}
+.window-game-info{margin-left:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#063a20;font-size:11px;font-weight:600;text-shadow:0 1px #ffffffbb}
+.window-controls{display:flex;gap:3px;flex-shrink:0}.window-controls button{width:31px;height:24px;padding:0;border-radius:4px 4px 7px 7px;font:600 16px/20px "Segoe UI",sans-serif;color:#07351d;background:linear-gradient(#effff8,#9edcba 55%,#5ab17d);border:1px solid #e6fff0;box-shadow:0 1px 3px #003d1d66;text-shadow:0 1px #fff}.window-controls button:last-child{background:linear-gradient(#f7c4bd,#d75a4c 60%,#a52e28);color:#fff;border-color:#ffe0dc;text-shadow:0 -1px #81251e}.window-controls button:hover{filter:brightness(1.13);transform:none!important}
+.game-window-body{display:block}.game-window.window-minimized .game-window-body{display:none}.game-window.window-minimized{min-height:43px}.game-window.window-maximized{position:fixed;z-index:1000;inset:12px;display:flex;flex-direction:column;overflow:auto;background:#07371f}.game-window.window-maximized .game-window-body{flex:1;display:flex;flex-direction:column}.game-window.window-maximized .table-area{flex:1;min-height:65vh}
+.game-window .table-area{border:0;border-radius:0 0 4px 4px;box-shadow:inset 0 0 0 1px #a5f5b566,inset 0 0 55px #001d0c,0 0 0 transparent;margin:0}
+.game-window .table-top{padding-top:2px}.game-window .table-heading{max-width:calc(100% - 150px)}.game-window .game-message{display:none}
+.game-window .table-area .players{z-index:3}.game-window .felt-center{z-index:2}
+.table-cards{overflow:visible!important;overflow-x:visible!important;overflow-y:visible!important;max-height:none!important;scrollbar-width:none!important;flex-wrap:wrap;align-content:center;min-width:0}
+.table-cards::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}.card-pair{flex:0 0 76px;overflow:visible}.playing-card{font-family:Georgia,"Times New Roman",serif!important}
+.chat-panel{background:linear-gradient(145deg,#073b25f2,#041f14f5)!important;border:1px solid #76d99b!important;color:#effff4!important}.chat-panel h3{color:#eaffef!important}.chat-messages{background:#031a10!important;border:1px solid #3c9b60!important;color:#f2fff5!important}.chat-line{color:#effff4!important;border-bottom:1px solid #ffffff18}.chat-line b{color:#8df5a8!important}.chat-line span{color:#f0fff4!important}.chat-line.system span{color:#a7d8b5!important}#chatForm input{background:#061f14!important;color:#f2fff5!important;border-color:#58bd7b!important}#chatForm input::placeholder{color:#9bc9a9!important}#chatForm button{background:linear-gradient(#5be17f,#168b43)!important;color:#062b15!important}
+.window-game-info{color:#062d18!important}.window-titlebar .window-caption strong{color:#062d18!important}
+@media(max-width:700px){.window-titlebar{height:auto;min-height:43px;padding:6px 6px 6px 9px}.window-caption{gap:6px;flex-wrap:wrap}.window-caption strong{font-size:11px}.window-game-info{flex-basis:100%;margin-left:28px;font-size:10px}.window-controls button{width:27px;height:23px}.game-window .table-heading{max-width:calc(100% - 90px)}.game-window .table-area{min-height:420px}.game-window.window-maximized{inset:4px}}
+
+
+/* Final usability pass: standard typography, readable chat, fixed card viewport and match strip. */
+html,body,button,input,select,textarea,.lobby h1,.table-top h2,.hand-heading h3,.panel h3,.empty-table,.game-message,.invite-code,.chat-line {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif !important;
+}
+.lobby h1 {font-weight:650; letter-spacing:-.6px; line-height:1.16}
+.lobby h1 em {font-style:normal}
+.empty-table {font-style:normal}
+.table-top h2 {font-size:21px;font-weight:600}
+.hand-heading h3,.panel h3 {font-size:17px;font-weight:600}
+
+/* The mode and roles live in their own bar above the felt, never over the self seat. */
+.match-strip {
+  min-height:34px;display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:7px 14px;text-align:center;
+  color:#eaffef;font:700 12px/1.35 "Segoe UI",Tahoma,Arial,sans-serif;
+  letter-spacing:.35px;
+  background:linear-gradient(180deg,#0d6739,#064323);
+  border-bottom:1px solid #9af0b8a8;
+  text-shadow:0 1px 2px #001b0d;
+}
+.match-strip:empty {display:none}
+.game-window .table-top h2 {margin-top:3px}
+.game-window .table-heading {max-width:calc(100% - 150px)}
+.game-window .game-window-body {min-width:0}
+.game-window .table-area {overflow:hidden}
+.game-window .players {margin-top:14px}
+.game-window .seat.self {top:84% !important}
+
+/* Make the room chat readable even over the dark green glass. */
+.chat-panel {color:#f4fff6!important}
+.chat-panel h3 {color:#ffffff!important;text-shadow:0 1px 2px #001b0d}
+.chat-messages {
+  background:#001b10!important;border:1px solid #4bbd78!important;
+  border-radius:6px;padding:10px;color:#ffffff!important;
+}
+.chat-line {font-size:13px;line-height:1.4;color:#ffffff!important}
+.chat-line b {color:#9dffb8!important;font-weight:700}
+.chat-line span {color:#f5fff7!important}
+.chat-line.system span {color:#bceccc!important;font-style:italic}
+#chatForm input {color:#fff!important;background:#00170d!important;border:1px solid #65d994!important}
+#chatForm input::placeholder {color:#c3dfcb!important;opacity:1}
+#chatForm button {color:#062b15!important;background:linear-gradient(#8affaa,#32bd66)!important}
+
+/* The stray browser scrollbar in the middle of the felt was the table-card scroller. */
+#tableCards,.table-cards {
+  display:flex!important;align-items:center;justify-content:center;flex-wrap:wrap;
+  overflow:visible!important;overflow-x:visible!important;overflow-y:visible!important;
+  max-height:none!important;height:auto!important;min-height:145px;
+  scrollbar-width:none!important;-ms-overflow-style:none!important;
+  overscroll-behavior:contain;
+}
+#tableCards::-webkit-scrollbar,.table-cards::-webkit-scrollbar {display:none!important;width:0!important;height:0!important}
+#tableCards .card-pair {flex:0 0 76px;overflow:visible!important}
+.felt-center {overflow:visible!important;min-width:0}
+.table-area {overflow:hidden}
+
+/* Keep the titlebar controls looking and behaving like a compact desktop window. */
+.window-controls button {min-width:31px;height:25px;padding:0;line-height:21px}
+.window-controls button:last-child {font-size:19px}
+.game-window.window-maximized {z-index:10000}
+@media(max-width:700px) {
+  .match-strip {font-size:10px;padding:7px 8px;min-height:32px}
+  .game-window .table-heading {max-width:calc(100% - 95px)}
+  .game-window .seat.self {top:85% !important}
+  #tableCards,.table-cards {min-height:120px}
+}

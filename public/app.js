@@ -29,6 +29,10 @@ $("transferBtn").onclick=()=>{if(selected)socket.emit("transfer",{cardId:selecte
 $("takeBtn").onclick=()=>socket.emit("take");
 $("voteBtn").onclick=()=>socket.emit("voteFinish");
 $("leaveBtn").onclick=()=>$("confirmExit").classList.remove("hidden");
+$("minimizeWindow").onclick=()=>$("gameWindow").classList.toggle("window-minimized");
+$("maximizeWindow").onclick=()=>$("gameWindow").classList.toggle("window-maximized");
+$("closeWindow").onclick=()=>$("leaveBtn").click();
+$("gameWindow").querySelector(".window-titlebar").ondblclick=e=>{if(!e.target.closest(".window-controls"))$("gameWindow").classList.toggle("window-maximized");};
 $("cancelExit").onclick=()=>$("confirmExit").classList.add("hidden");
 $("confirmExitBtn").onclick=()=>socket.emit("leaveRoom");
 $("emojiBtn").onclick=()=>{
@@ -108,7 +112,7 @@ function render(){
  $("takeBtn").disabled=!defender||!state.table.length||state.paused;
  $("voteBtn").disabled=!all||defender||!!state.votes?.[me]||state.paused;$("voteBtn").textContent=state.votes?.[me]?"Голос учтён ✓":`Бито (${eligible.filter(p=>state.votes?.[p.id]).length}/${eligible.length})`;
  $("status").textContent=state.paused?"Матч на паузе":state.phase==="waiting"?"Ожидание игроков":state.phase==="finished"?"Игра окончена":defender?"Твоя очередь защищаться":me===state.attacker?"Твоя очередь атаковать":"Ход другого игрока";
- $("gameMessage").textContent=state.paused?"Игра продолжится, когда отключившийся игрок вернётся.":state.phase==="waiting"?"Пригласи друзей или дождись игроков.":state.phase==="finished"?(state.loser===me?"Ты остался с картами — сегодня ты дурак 😅":"Ты вышел без карт. Красиво!"):`${roomMode==="perevodnoy"?"Переводной":"Подкидной"} · Атакует: ${nickOf(state.attacker)} · Защищается: ${nickOf(state.defender)}${all?" · ждём голоса «Бито»":""}`;
+ $("gameMessage").textContent=state.paused?"ПАУЗА · ждём подключения игрока":state.phase==="waiting"?"ОЖИДАНИЕ ИГРОКОВ":state.phase==="finished"?(state.loser===me?"ИГРА ОКОНЧЕНА · ТЫ ДУРАК":"ИГРА ОКОНЧЕНА · ПОБЕДА"):`${roomMode==="perevodnoy"?"ПЕРЕВОДНОЙ":"ПОДКИДНОЙ"}  •  АТАКУЕТ: ${nickOf(state.attacker)}  •  ЗАЩИЩАЕТСЯ: ${nickOf(state.defender)}${all?"  •  ЖДЁМ «БИТО»":""}`;
 }
 function nickOf(id){return state?.players.find(p=>p.id===id)?.nick||"—";}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
